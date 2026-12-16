@@ -50,4 +50,9 @@ class Company extends Model
     {
         return $this->hasMany(OperationalCase::class);
     }
+
+    public function serviceRequests(): HasMany
+    {
+        return $this->hasMany(ServiceRequest::class);
+    }
 }

@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             DemoUserSeeder::class,
             DemoCaseSeeder::class,
+            ServiceCatalogSeeder::class,
         ]);
     }
 }

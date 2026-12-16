@@ -98,4 +98,9 @@ class User extends Authenticatable
     {
         return $this->status === 'disabled';
     }
+
+    public function serviceRequests(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(ServiceRequest::class, 'created_by');
+    }
 }

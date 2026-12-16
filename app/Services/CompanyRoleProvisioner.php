@@ -18,18 +18,25 @@ class CompanyRoleProvisioner
         'empresas.gestionar',
         'especialistas.ver',
         'especialistas.gestionar',
+        'catalogo.ver',
+        'catalogo.gestionar',
+        'solicitudes.crear',
+        'solicitudes.ver',
+        'solicitudes.gestionar',
     ];
 
     public const ROLES = [
         'empresa' => [
             'dashboard.ver', 'casos.ver', 'casos.crear', 'casos.gestionar',
             'empresas.ver', 'especialistas.ver',
+            'catalogo.ver', 'solicitudes.crear', 'solicitudes.ver',
         ],
         'freelancer' => [
-            'dashboard.ver', 'casos.ver', 'casos.gestionar', 'empresas.ver',
+            'dashboard.ver', 'casos.ver', 'casos.gestionar', 'empresas.ver', 'catalogo.ver',
         ],
         'freelancer-senior' => [
-            'dashboard.ver', 'casos.ver', 'casos.gestionar', 'empresas.ver', 'especialistas.ver',
+            'dashboard.ver', 'casos.ver', 'casos.gestionar', 'empresas.ver',
+            'especialistas.ver', 'catalogo.ver',
         ],
     ];
 

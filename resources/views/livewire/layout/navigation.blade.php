@@ -38,12 +38,30 @@ new class extends Component
                         {{ __('Casos') }}
                     </x-nav-link>
                     @endcan
+                    @unless(auth()->user()->isAdmin())
+                        @can('catalogo.ver')
+                        <x-nav-link :href="route('catalogo.index')" :active="request()->routeIs('catalogo.*')" wire:navigate>
+                            {{ __('Catálogo') }}
+                        </x-nav-link>
+                        @endcan
+                        @can('solicitudes.ver')
+                        <x-nav-link :href="route('solicitudes.index')" :active="request()->routeIs('solicitudes.*')" wire:navigate>
+                            {{ __('Solicitudes') }}
+                        </x-nav-link>
+                        @endcan
+                    @endunless
                     @if(auth()->user()->isAdmin())
                     <x-nav-link :href="route('admin.usuarios.index')" :active="request()->routeIs('admin.usuarios.*')">
                         {{ __('Administración') }}
                     </x-nav-link>
                     <x-nav-link :href="route('admin.empresas.index')" :active="request()->routeIs('admin.empresas.*')">
                         {{ __('Empresas') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('admin.solicitudes.index')" :active="request()->routeIs('admin.solicitudes.*')" wire:navigate>
+                        {{ __('Solicitudes OP04') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('admin.catalogo.index')" :active="request()->routeIs('admin.catalogo.*')" wire:navigate>
+                        {{ __('Catálogo') }}
                     </x-nav-link>
                     @endif
                 </div>
@@ -101,6 +119,37 @@ new class extends Component
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" wire:navigate>
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @can('casos.ver')
+                <x-responsive-nav-link :href="route('casos.index')" :active="request()->routeIs('casos.*')">
+                    {{ __('Casos') }}
+                </x-responsive-nav-link>
+            @endcan
+            @unless(auth()->user()->isAdmin())
+                @can('catalogo.ver')
+                    <x-responsive-nav-link :href="route('catalogo.index')" :active="request()->routeIs('catalogo.*')" wire:navigate>
+                        {{ __('Catálogo') }}
+                    </x-responsive-nav-link>
+                @endcan
+                @can('solicitudes.ver')
+                    <x-responsive-nav-link :href="route('solicitudes.index')" :active="request()->routeIs('solicitudes.*')" wire:navigate>
+                        {{ __('Solicitudes') }}
+                    </x-responsive-nav-link>
+                @endcan
+            @endunless
+            @if(auth()->user()->isAdmin())
+                <x-responsive-nav-link :href="route('admin.usuarios.index')" :active="request()->routeIs('admin.usuarios.*')">
+                    {{ __('Administración') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.empresas.index')" :active="request()->routeIs('admin.empresas.*')">
+                    {{ __('Empresas') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.solicitudes.index')" :active="request()->routeIs('admin.solicitudes.*')" wire:navigate>
+                    {{ __('Solicitudes OP04') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.catalogo.index')" :active="request()->routeIs('admin.catalogo.*')" wire:navigate>
+                    {{ __('Catálogo') }}
+                </x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->

@@ -5,9 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
 Route::middleware('guest')->group(function () {
-    Volt::route('register', 'pages.auth.register')
-        ->name('register');
-
+    // El registro público está cerrado: las cuentas las crea el administrador.
     Volt::route('login', 'pages.auth.login')
         ->name('login');
 
