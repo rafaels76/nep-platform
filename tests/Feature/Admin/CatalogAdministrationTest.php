@@ -61,8 +61,8 @@ class CatalogAdministrationTest extends TestCase
     {
         $this->activateCompany($this->admin, $this->company);
 
-        $family = ServiceModule::where('code', '01-02')->firstOrFail()->family;
-        $module = ServiceModule::where('code', '01-02')->firstOrFail();
+        $family = ServiceModule::where('code', '01-04')->firstOrFail()->family;
+        $module = ServiceModule::where('code', '01-04')->firstOrFail();
         $offering = ServiceOffering::where('code', '01-01-A-A01')->firstOrFail();
 
         $component = Livewire::actingAs($this->admin)->test(AdminCatalogIndex::class);

@@ -41,7 +41,11 @@ class ServiceCatalogSeeder extends Seeder
     {
         $this->seedFamiliesAndModules();
         $this->seedQualityServices();
+        $this->seedEnvironmentalServices();
+        $this->seedOccupationalHealthServices();
         $this->seedNorms();
+        $this->seedEnvironmentalNorms();
+        $this->seedOccupationalHealthNorms();
         $this->seedCatalogOptions();
     }
 
@@ -54,8 +58,8 @@ class ServiceCatalogSeeder extends Seeder
                 'description' => 'Sistemas, normas, cumplimiento y asistencia especializada.',
                 'modules' => [
                     ['code' => '01-01', 'name' => 'Gestión de Calidad', 'available' => true],
-                    ['code' => '01-02', 'name' => 'Gestión Ambiental', 'available' => false],
-                    ['code' => '01-03', 'name' => 'Seguridad y Salud en el Trabajo', 'available' => false],
+                    ['code' => '01-02', 'name' => 'Gestión Ambiental', 'available' => true],
+                    ['code' => '01-03', 'name' => 'Seguridad y Salud en el Trabajo', 'available' => true],
                     ['code' => '01-04', 'name' => 'Sistemas Integrados de Gestión', 'available' => false],
                 ],
             ],
@@ -134,6 +138,83 @@ class ServiceCatalogSeeder extends Seeder
         }
     }
 
+    private function seedEnvironmentalServices(): void
+    {
+        $module = ServiceModule::where('code', '01-02')->firstOrFail();
+
+        $services = [
+            'A' => [
+                ['A01', 'Diagnóstico ISO 14001 completo o parcial', 'Diagnóstico del sistema de gestión ambiental completo o limitado a un alcance acordado.'],
+                ['A02', 'Diagnóstico de aspectos e impactos y cumplimiento ambiental', 'Revisión de aspectos e impactos y del cumplimiento de requisitos ambientales aplicables.'],
+                ['A03', 'Estudios y evaluación inicial ambiental', 'Estudios y evaluación inicial de la situación ambiental de la organización.'],
+            ],
+            'B' => [
+                ['B01', 'Diseño e implementación SGA', 'Diseño y puesta en marcha de un sistema de gestión ambiental.'],
+                ['B02', 'Manual Ambiental cuando se contrate', 'Elaboración del manual ambiental cuando se contrate como entregable.'],
+                ['B03', 'Política, objetivos, planes/programas de gestión ambiental', 'Definición de política, objetivos y planes o programas de gestión ambiental.'],
+                ['B04', 'Procedimientos, instrucciones, matrices y formatos ambientales', 'Procedimientos, instructivos, matrices y formatos para operar el SGA.'],
+            ],
+            'C' => [
+                ['C01', 'Identificación y evaluación de aspectos e impactos', 'Identificación y evaluación de aspectos e impactos ambientales.'],
+                ['C02', 'Estudios de impacto ambiental según alcance y requisitos legales', 'Estudios de impacto ambiental según alcance y requisitos legales aplicables.'],
+                ['C03', 'Planes de manejo y control ambiental', 'Planes de manejo y control ambiental para la operación.'],
+                ['C04', 'Gestión de residuos, emisiones, efluentes, monitoreo y medición', 'Gestión de residuos, emisiones, efluentes, monitoreo y medición ambiental.'],
+                ['C05', 'Planes de emergencia ambiental; obligaciones y permisos', 'Planes de emergencia ambiental y gestión de obligaciones y permisos.'],
+            ],
+            'D' => [
+                ['D01', 'Auditorías SGA y evaluación de cumplimiento', 'Auditorías del SGA y evaluación del cumplimiento ambiental.'],
+                ['D02', 'Indicadores de desempeño ambiental', 'Definición y seguimiento de indicadores de desempeño ambiental.'],
+                ['D03', 'Hallazgos, acciones correctivas y mejora continua', 'Gestión de hallazgos, acciones correctivas y mejora continua ambiental.'],
+            ],
+            'E' => [
+                ['E01', 'Consultoría, capacitación y actualización ambiental', 'Consultoría, capacitación y actualización en gestión ambiental.'],
+                ['E02', 'Estudios y servicios técnicos ambientales especializados', 'Estudios y servicios técnicos ambientales especializados.'],
+                ['E03', 'Apoyo a preparación para certificación ISO 14001', 'Acompañamiento para la preparación hacia la certificación ISO 14001.'],
+            ],
+        ];
+
+        $this->seedModuleServices($module, $services);
+    }
+
+    private function seedOccupationalHealthServices(): void
+    {
+        $module = ServiceModule::where('code', '01-03')->firstOrFail();
+
+        $services = [
+            'A' => [
+                ['A01', 'Diagnóstico ISO 45001 completo o parcial', 'Diagnóstico del sistema de gestión de seguridad y salud en el trabajo completo o limitado a un alcance acordado.'],
+                ['A02', 'Evaluación de condiciones SST y brechas', 'Evaluación de condiciones de SST y brechas frente a requisitos aplicables.'],
+                ['A03', 'Diagnóstico de peligros y riesgos por actividad', 'Diagnóstico de peligros y riesgos asociado a las actividades de la organización.'],
+            ],
+            'B' => [
+                ['B01', 'Diseño e implementación SGSST', 'Diseño y puesta en marcha de un sistema de gestión de seguridad y salud en el trabajo.'],
+                ['B02', 'Manual SST cuando se contrate', 'Elaboración del manual SST cuando se contrate como entregable.'],
+                ['B03', 'Políticas, planes, programas de prevención y emergencias', 'Definición de políticas, planes, programas de prevención y respuesta ante emergencias.'],
+                ['B04', 'Procedimientos, instrucciones, matrices y formatos SST', 'Procedimientos, instructivos, matrices y formatos para operar el SGSST.'],
+            ],
+            'C' => [
+                ['C01', 'Identificación de peligros y evaluación de riesgos SST', 'Identificación de peligros y evaluación de riesgos de seguridad y salud en el trabajo.'],
+                ['C02', 'Inspecciones, investigación de incidentes y acciones preventivas', 'Inspecciones, investigación de incidentes y definición de acciones preventivas.'],
+                ['C03', 'Higiene industrial: agentes físicos, químicos, biológicos y ergonomía', 'Gestión de higiene industrial para agentes físicos, químicos, biológicos y ergonómicos.'],
+                ['C04', 'Programas de salud ocupacional, vigilancia preventiva y servicios médicos coordinados por habilitados', 'Programas de salud ocupacional y vigilancia preventiva, con servicios médicos coordinados por prestadores habilitados.'],
+                ['C05', 'Consulta y participación de trabajadores; emergencias y cumplimiento', 'Consulta y participación de trabajadores, preparación ante emergencias y gestión de cumplimiento SST.'],
+            ],
+            'D' => [
+                ['D01', 'Auditorías SST, indicadores y evaluación de cumplimiento', 'Auditorías SST, indicadores y evaluación del cumplimiento aplicable.'],
+                ['D02', 'No conformidades, incidentes, acciones correctivas, eficacia', 'Gestión de no conformidades, incidentes, acciones correctivas y verificación de eficacia.'],
+                ['D03', 'Revisión por la Dirección y mejora SST', 'Revisión por la Dirección y seguimiento de la mejora del SGSST.'],
+            ],
+            'E' => [
+                ['E01', 'Asesoría y formación en seguridad, higiene y salud ocupacional', 'Asesoría y formación en seguridad, higiene y salud ocupacional.'],
+                ['E02', 'Mantenimiento/actualización del SGSST', 'Mantenimiento y actualización del sistema de gestión SST.'],
+                ['E03', 'Coordinación de prestadores médicos preventivos habilitados', 'Coordinación de prestadores médicos preventivos habilitados según el alcance contratado.'],
+                ['E04', 'Apoyo a preparación para certificación ISO 45001', 'Acompañamiento para la preparación hacia la certificación ISO 45001.'],
+            ],
+        ];
+
+        $this->seedModuleServices($module, $services);
+    }
+
     private function seedQualityServices(): void
     {
         $module = ServiceModule::where('code', '01-01')->firstOrFail();
@@ -168,6 +249,11 @@ class ServiceCatalogSeeder extends Seeder
             ],
         ];
 
+        $this->seedModuleServices($module, $services);
+    }
+
+    private function seedModuleServices(ServiceModule $module, array $services): void
+    {
         foreach ($services as $componentCode => $componentServices) {
             $component = ServiceComponent::where('service_module_id', $module->id)
                 ->where('code', $componentCode)
@@ -303,6 +389,98 @@ class ServiceCatalogSeeder extends Seeder
         }
     }
 
+    private function seedEnvironmentalNorms(): void
+    {
+        $norms = [
+            [
+                'code' => 'ISO 14001',
+                'name' => 'Sistemas de gestión ambiental — Requisitos con orientación para su uso',
+                'editions' => [
+                    [
+                        'label' => 'ISO 14001:2015',
+                        'year' => 2015,
+                        'clauses' => [
+                            ['4', 'Contexto de la organización'],
+                            ['5', 'Liderazgo'],
+                            ['6', 'Planificación'],
+                            ['7', 'Apoyo'],
+                            ['8', 'Operación'],
+                            ['9', 'Evaluación del desempeño'],
+                            ['10', 'Mejora'],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        foreach ($norms as $normData) {
+            $norm = Norm::firstOrCreate(
+                ['code' => $normData['code']],
+                ['name' => $normData['name'], 'is_active' => true]
+            );
+
+            foreach ($normData['editions'] as $editionData) {
+                $edition = NormEdition::firstOrCreate(
+                    ['norm_id' => $norm->id, 'label' => $editionData['label']],
+                    ['year' => $editionData['year'], 'is_active' => true]
+                );
+
+                foreach ($editionData['clauses'] as $index => [$code, $title]) {
+                    NormClause::firstOrCreate(
+                        ['norm_edition_id' => $edition->id, 'code' => $code],
+                        ['title' => $title, 'sort_order' => $index + 1]
+                    );
+                }
+            }
+        }
+    }
+
+
+    private function seedOccupationalHealthNorms(): void
+    {
+        $norms = [
+            [
+                'code' => 'ISO 45001',
+                'name' => 'Sistemas de gestión de la seguridad y salud en el trabajo — Requisitos con orientación para su uso',
+                'editions' => [
+                    [
+                        'label' => 'ISO 45001:2018',
+                        'year' => 2018,
+                        'clauses' => [
+                            ['4', 'Contexto de la organización'],
+                            ['5', 'Liderazgo y participación de los trabajadores'],
+                            ['6', 'Planificación'],
+                            ['7', 'Apoyo'],
+                            ['8', 'Operación'],
+                            ['9', 'Evaluación del desempeño'],
+                            ['10', 'Mejora'],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        foreach ($norms as $normData) {
+            $norm = Norm::firstOrCreate(
+                ['code' => $normData['code']],
+                ['name' => $normData['name'], 'is_active' => true]
+            );
+
+            foreach ($normData['editions'] as $editionData) {
+                $edition = NormEdition::firstOrCreate(
+                    ['norm_id' => $norm->id, 'label' => $editionData['label']],
+                    ['year' => $editionData['year'], 'is_active' => true]
+                );
+
+                foreach ($editionData['clauses'] as $index => [$code, $title]) {
+                    NormClause::firstOrCreate(
+                        ['norm_edition_id' => $edition->id, 'code' => $code],
+                        ['title' => $title, 'sort_order' => $index + 1]
+                    );
+                }
+            }
+        }
+    }
     private function seedCatalogOptions(): void
     {
         $options = [
@@ -312,6 +490,10 @@ class ServiceCatalogSeeder extends Seeder
                 ['documento', 'Documento individual'],
                 ['clausula', 'Cláusula o sección normativa'],
                 ['servicio_puntual', 'Servicio técnico puntual'],
+                ['parcial', 'Parcial'],
+                ['estudio_control', 'Estudio o control específico'],
+                ['seguridad_industrial', 'Seguridad industrial'],
+                ['higiene_salud_ocupacional', 'Higiene o salud ocupacional'],
                 ['por_definir', 'Por definir'],
             ],
             'tipo_asistencia' => [

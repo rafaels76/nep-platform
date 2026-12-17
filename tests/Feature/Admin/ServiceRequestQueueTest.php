@@ -135,6 +135,46 @@ class ServiceRequestQueueTest extends TestCase
         $this->assertSame($this->user->id, $case->metadata['requester']['id']);
     }
 
+    public function test_environmental_request_is_converted_with_environmental_case_type(): void
+    {
+        $environmentModule = ServiceModule::where('code', '01-02')->firstOrFail();
+        $request = $this->submitRequest($this->user, $this->company, $environmentModule, [
+            'free_text' => 'Necesitamos un diagnóstico ambiental inicial.',
+        ]);
+
+        $this->activateCompany($this->admin, $this->company);
+
+        Livewire::actingAs($this->admin)
+            ->test(AdminRequestsShow::class, ['serviceRequest' => $request])
+            ->call('convert')
+            ->assertHasNoErrors();
+
+        $case = OperationalCase::firstOrFail();
+
+        $this->assertSame('ambiental', $case->type);
+        $this->assertSame('01-02', $case->metadata['module']['code']);
+    }
+
+    public function test_sst_request_is_converted_with_sst_case_type(): void
+    {
+        $sstModule = ServiceModule::where('code', '01-03')->firstOrFail();
+        $request = $this->submitRequest($this->user, $this->company, $sstModule, [
+            'free_text' => 'Necesitamos implementar un SGSST.',
+        ]);
+
+        $this->activateCompany($this->admin, $this->company);
+
+        Livewire::actingAs($this->admin)
+            ->test(AdminRequestsShow::class, ['serviceRequest' => $request])
+            ->call('convert')
+            ->assertHasNoErrors();
+
+        $case = OperationalCase::firstOrFail();
+
+        $this->assertSame('sst', $case->type);
+        $this->assertSame('01-03', $case->metadata['module']['code']);
+    }
+
     public function test_a_request_cannot_be_converted_twice(): void
     {
         $request = $this->submitRequest($this->user, $this->company, $this->module, [

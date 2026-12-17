@@ -20,18 +20,24 @@ Antes de usar el sistema, conviene conocer estos términos:
 
 - **Empresa activa**: es la empresa con la que estás trabajando en ese momento. Lo que ves y registras se asocia a esa empresa.
 - **Catálogo**: lista de servicios que NEP ofrece, organizada por familias y módulos.
-- **Módulo**: parte de una familia de servicios. Por ahora, el módulo disponible es **01-01 Gestión de Calidad**.
+- **Módulo**: parte de una familia de servicios. Actualmente están disponibles los módulos **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental** y **01-03 Seguridad y Salud en el Trabajo**.
 - **Solicitud**: es el requerimiento que envía la empresa desde el catálogo. Enviar una solicitud no crea un contrato automáticamente; primero NEP la revisa.
 - **Caso**: es el seguimiento interno del trabajo. Un caso puede nacer de una solicitud o crearse directamente.
 - **Estado**: indica en qué momento va una solicitud o un caso.
 - **Adjunto**: archivo que se sube junto con una solicitud (por ejemplo, un documento PDF o una imagen).
 
-### Términos comunes de calidad (ISO)
+### Términos comunes de calidad, ambiente y SST (ISO)
 
 - **ISO 9001**: norma internacional con requisitos para un sistema de gestión de la calidad.
-- **Sistema de Gestión de la Calidad (SGC)**: forma organizada de trabajar para cumplir requisitos y mejorar procesos.
+- **ISO 14001**: norma internacional con requisitos para un sistema de gestión ambiental.
+- **ISO 45001**: norma internacional con requisitos para un sistema de gestión de la seguridad y salud en el trabajo.
+- **Sistema de Gestión de la Calidad (SGC)**: forma organizada de trabajar para cumplir requisitos de calidad y mejorar procesos.
+- **Sistema de Gestión Ambiental (SGA)**: forma organizada de trabajar para gestionar impactos ambientales, cumplir requisitos y mejorar el desempeño ambiental.
+- **Sistema de Gestión de Seguridad y Salud en el Trabajo (SGSST)**: forma organizada de identificar peligros, controlar riesgos, cumplir requisitos legales y mejorar la seguridad y la salud de los trabajadores.
 - **Cláusula**: parte o sección de una norma.
 - **Diagnóstico**: revisión inicial para saber cómo está la empresa frente a una norma o requisito.
+- **Aspecto ambiental**: elemento de las actividades de la empresa que puede interactuar con el ambiente (por ejemplo, residuos, consumo de agua o emisiones).
+- **Impacto ambiental**: cambio en el ambiente que puede ocurrir como resultado de un aspecto ambiental.
 - **No conformidad**: cuando algo no cumple un requisito.
 - **Acción correctiva**: acción para corregir un problema y evitar que se repita.
 
@@ -88,7 +94,7 @@ Las opciones que verá dependen de su usuario. Las más comunes son:
 
 En la parte superior también puede aparecer el selector de **empresa activa**. Si trabaja con más de una empresa, elija la correcta antes de crear una solicitud.
 
-## 6. Módulo 1: Catálogo de servicios
+## 6. Catálogo de servicios
 
 El catálogo permite conocer qué servicios ofrece NEP.
 
@@ -97,13 +103,16 @@ El catálogo permite conocer qué servicios ofrece NEP.
 1. En el menú superior, haga clic en **Catálogo**.
 2. Verá las familias de servicios.
 3. Busque la familia **01 - Sistemas de Gestión, Normas y Cumplimiento**.
-4. Dentro de esa familia, ubique el módulo **01-01 Gestión de Calidad**.
+4. Dentro de esa familia, ubique el módulo que necesita:
+   - **01-01 Gestión de Calidad**
+   - **01-02 Gestión Ambiental**
+   - **01-03 Seguridad y Salud en el Trabajo**
 
-El módulo 01-01 es el que está disponible actualmente para solicitudes.
+Los tres módulos están disponibles actualmente para consultar y enviar solicitudes.
 
 ### 6.2. Qué contiene el módulo 01-01 Gestión de Calidad
 
-Este módulo está organizado en componentes:
+Este módulo está orientado a temas de calidad y a la norma ISO 9001. Está organizado en componentes:
 
 - **A. Diagnóstico y Evaluación**: revisar cómo está la empresa frente a ISO 9001 o frente a sus procesos.
 - **B. Diseño, Desarrollo e Implementación**: crear o poner en marcha documentos y el sistema de calidad.
@@ -111,29 +120,218 @@ Este módulo está organizado en componentes:
 - **D. Auditorías, Desempeño y Mejora**: auditorías, indicadores, no conformidades y acciones correctivas.
 - **E. Consultoría, Capacitación, Mantenimiento y Servicios Especializados**: asesoría, formación y apoyo especializado.
 
-Dentro de cada componente hay servicios específicos. Si no está seguro, puede usar la opción **Otro / No estoy seguro** y describir su necesidad.
+Dentro de cada componente hay servicios específicos, por ejemplo:
 
-### 6.3. Importante
+- Diagnóstico ISO 9001 completo o por cláusula.
+- Evaluación de brechas de calidad.
+- Diseño e implementación SGC.
+- Manual de calidad cuando se contrate.
+- PQP y planes de inspección y ensayo (ITP).
+- Auditorías internas o a proveedores.
+- Consultoría y formación de calidad.
+
+Si no está seguro, puede usar la opción **Otro / No estoy seguro** y describir su necesidad.
+
+### 6.3. Qué contiene el módulo 01-02 Gestión Ambiental
+
+Este módulo está orientado a temas ambientales y a la norma ISO 14001. Está organizado en componentes:
+
+- **A. Diagnóstico y Evaluación**: revisar la situación ambiental actual de la empresa, sus aspectos e impactos y el cumplimiento aplicable.
+- **B. Diseño, Desarrollo e Implementación**: crear o poner en marcha el sistema de gestión ambiental y su documentación.
+- **C. Gestión y Control Operacional**: controles ambientales, planes de manejo, monitoreo, permisos y preparación ante emergencias.
+- **D. Auditorías, Desempeño y Mejora**: auditorías, indicadores ambientales, hallazgos y acciones correctivas.
+- **E. Consultoría, Capacitación, Mantenimiento y Servicios Especializados**: asesoría, formación y servicios técnicos ambientales.
+
+Dentro de cada componente hay servicios específicos, por ejemplo:
+
+- Diagnóstico ISO 14001 completo o parcial.
+- Diagnóstico de aspectos e impactos y cumplimiento ambiental.
+- Estudios y evaluación inicial ambiental.
+- Diseño e implementación SGA.
+- Manual ambiental cuando se contrate.
+- Política, objetivos, planes/programas de gestión ambiental.
+- Procedimientos, instrucciones, matrices y formatos ambientales.
+- Identificación y evaluación de aspectos e impactos.
+- Estudios de impacto ambiental según alcance y requisitos legales.
+- Planes de manejo y control ambiental.
+- Gestión de residuos, emisiones, efluentes, monitoreo y medición.
+- Planes de emergencia ambiental; obligaciones y permisos.
+- Auditorías SGA y evaluación de cumplimiento.
+- Indicadores de desempeño ambiental.
+- Hallazgos, acciones correctivas y mejora continua.
+- Consultoría, capacitación y actualización ambiental.
+- Estudios y servicios técnicos ambientales especializados.
+- Apoyo a preparación para certificación ISO 14001.
+
+Si no está seguro, puede usar la opción **Otro / No estoy seguro** y describir su necesidad.
+
+### 6.4. Cómo usar el módulo 01-02 (Gestión Ambiental)
+
+Use este módulo cuando la empresa necesite apoyo relacionado con ambiente, cumplimiento ambiental o ISO 14001.
+
+#### Cuándo conviene usarlo
+
+- Quiere saber si la empresa cumple con requisitos ambientales o con ISO 14001.
+- Necesita identificar aspectos e impactos ambientales.
+- Necesita ordenar controles de residuos, emisiones, efluentes o monitoreos.
+- Requiere un plan de manejo ambiental o un plan de emergencia ambiental.
+- Quiere implementar o mejorar un Sistema de Gestión Ambiental (SGA).
+- Necesita preparar una auditoría o una certificación ISO 14001.
+
+#### Paso a paso dentro del módulo 01-02
+
+1. Vaya a **Catálogo**.
+2. Haga clic en **01-02 Gestión Ambiental**.
+3. En el campo **Cuéntanos qué necesitas**, describa la situación con sus palabras.
+4. Seleccione uno o varios servicios del listado (opcional, pero recomendado).
+5. Si un servicio necesita detalle, escriba la aclaración en el campo de ese servicio.
+6. Complete los filtros opcionales si los conoce.
+7. Adjunte archivos de apoyo si los tiene.
+8. Haga clic en **Revisar solicitud**.
+9. Verifique la información y haga clic en **Enviar requerimiento**.
+
+#### Ejemplos de cómo describir la necesidad
+
+Puede escribir algo como:
+
+> "Necesitamos identificar los aspectos e impactos ambientales de la planta y saber qué permisos o controles nos faltan."
+
+> "Queremos implementar un sistema de gestión ambiental y preparar a la empresa para ISO 14001."
+
+> "Necesitamos un plan de manejo de residuos y un plan de emergencia ambiental para la operación."
+
+#### Filtros útiles para solicitudes ambientales
+
+- **Alcance**: por ejemplo sistema completo, servicio puntual, estudio o control específico.
+- **Norma**: normalmente **ISO 14001** (si aplica).
+- **Edición**: por ejemplo **ISO 14001:2015**.
+- **Cláusula**: use este campo solo si conoce la sección de la norma que necesita revisar.
+- **Tipo de asistencia**: consultoría, auditoría, formación, inspección, desarrollo documental, etc.
+- **Clase de documento**: manual, procedimiento, plan, informe, matriz, formato, etc.
+
+Si no conoce estos datos, déjelos en **Por definir**. NEP puede ayudar a clasificar la solicitud después de recibirla.
+
+#### Qué pasa después de enviar
+
+- La solicitud queda registrada con estado **Recibido**.
+- El equipo de NEP revisa la información.
+- Si corresponde, la solicitud puede pasar a **En revisión**, **Clasificado** o **Convertido en caso**.
+- Puede hacer seguimiento en el menú **Solicitudes**.
+
+### 6.5. Qué contiene el módulo 01-03 Seguridad y Salud en el Trabajo
+
+Este módulo está orientado a seguridad, higiene, salud ocupacional y a la norma ISO 45001. Está organizado en componentes:
+
+- **A. Diagnóstico y Evaluación**: revisar las condiciones de SST, las brechas frente a requisitos aplicables y los peligros por actividad.
+- **B. Diseño, Desarrollo e Implementación**: crear o poner en marcha el SGSST, su manual, políticas, planes y documentación.
+- **C. Gestión y Control Operacional**: identificación de peligros, evaluación de riesgos, inspecciones, incidentes, higiene industrial, vigilancia preventiva, participación de los trabajadores y emergencias.
+- **D. Auditorías, Desempeño y Mejora**: auditorías SST, indicadores, cumplimiento, no conformidades, incidentes, acciones correctivas y revisión por la Dirección.
+- **E. Consultoría, Capacitación, Mantenimiento y Servicios Especializados**: asesoría, formación, actualización del SGSST, coordinación de prestadores habilitados y apoyo para certificación ISO 45001.
+
+Dentro de cada componente hay servicios específicos, por ejemplo:
+
+- Diagnóstico ISO 45001 completo o parcial.
+- Evaluación de condiciones SST y brechas.
+- Diagnóstico de peligros y riesgos por actividad.
+- Diseño e implementación SGSST.
+- Políticas, planes, programas de prevención y emergencias.
+- Identificación de peligros y evaluación de riesgos SST.
+- Inspecciones, investigación de incidentes y acciones preventivas.
+- Higiene industrial y programas de salud ocupacional.
+- Consulta y participación de los trabajadores; emergencias y cumplimiento.
+- Auditorías SST, indicadores y evaluación de cumplimiento.
+- No conformidades, incidentes, acciones correctivas y verificación de eficacia.
+- Revisión por la Dirección y mejora SST.
+- Asesoría, formación, mantenimiento y apoyo a certificación ISO 45001.
+
+Si no está seguro, puede usar la opción **Otro / No estoy seguro** y describir su necesidad.
+
+#### Cómo usar el módulo 01-03 (Seguridad y Salud en el Trabajo)
+
+Use este módulo cuando la empresa necesite apoyo relacionado con seguridad, higiene, salud ocupacional o ISO 45001.
+
+#### Cuándo conviene usarlo
+
+- Quiere conocer el estado de la empresa frente a ISO 45001.
+- Necesita identificar peligros, evaluar riesgos o definir controles.
+- Requiere apoyo con inspecciones, investigación de incidentes o acciones preventivas.
+- Necesita ordenar la higiene industrial, la vigilancia preventiva o la coordinación de prestadores habilitados.
+- Quiere implementar o mejorar un Sistema de Gestión de Seguridad y Salud en el Trabajo (SGSST).
+- Necesita preparar una auditoría o una certificación ISO 45001.
+
+#### Paso a paso dentro del módulo 01-03
+
+1. Vaya a **Catálogo**.
+2. Haga clic en **01-03 Seguridad y Salud en el Trabajo**.
+3. En el campo **Cuéntanos qué necesitas**, describa la situación con sus palabras.
+4. Seleccione uno o varios servicios del listado (opcional, pero recomendado).
+5. Si un servicio necesita detalle, escriba la aclaración en el campo de ese servicio.
+6. Complete los filtros opcionales si los conoce.
+7. Adjunte archivos de apoyo si los tiene.
+8. Haga clic en **Revisar solicitud**.
+9. Verifique la información y haga clic en **Enviar requerimiento**.
+
+#### Ejemplos de cómo describir la necesidad
+
+Puede escribir algo como:
+
+> "Necesitamos identificar los peligros y riesgos de la planta y definir controles para las actividades críticas."
+
+> "Queremos implementar un sistema de gestión de seguridad y salud en el trabajo y preparar la empresa para ISO 45001."
+
+> "Necesitamos revisar nuestro programa de higiene industrial, vigilancia preventiva e investigación de incidentes."
+
+#### Filtros útiles para solicitudes SST
+
+- **Alcance**: por ejemplo sistema completo, componente, servicio puntual, seguridad industrial o higiene/salud ocupacional.
+- **Norma**: normalmente **ISO 45001** (si aplica).
+- **Edición**: por ejemplo **ISO 45001:2018**.
+- **Cláusula**: use este campo solo si conoce la sección de la norma que necesita revisar.
+- **Tipo de asistencia**: consultoría, auditoría, formación, inspección, desarrollo documental, etc.
+- **Clase de documento**: manual, procedimiento, plan, informe, matriz, formato, etc.
+
+Si no conoce estos datos, déjelos en **Por definir**. NEP puede ayudar a clasificar la solicitud después de recibirla.
+
+#### Qué pasa después de enviar
+
+- La solicitud queda registrada con estado **Recibido**.
+- El equipo de NEP revisa la información.
+- Si corresponde, la solicitud puede pasar a **En revisión**, **Clasificado** o **Convertido en caso**.
+- Puede hacer seguimiento en el menú **Solicitudes**.
+
+### 6.6. Importante
 
 - Navegar por el catálogo **no crea** solicitudes, casos ni contratos.
 - Solo se crea una solicitud cuando usted completa el formulario y pulsa **Enviar requerimiento**.
+- Los módulos que aparecen como **Próximamente** todavía no están habilitados para solicitudes.
 
-## 7. Cómo enviar una solicitud de servicio (Módulo 01-01)
+## 7. Cómo enviar una solicitud de servicio (módulos 01-01, 01-02 y 01-03)
 
-Esta es la tarea más importante para registrar una necesidad de la empresa.
+Esta es la tarea más importante para registrar una necesidad de la empresa. El flujo es el mismo para los módulos **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental** y **01-03 Seguridad y Salud en el Trabajo**.
 
 ### Paso 1: Entrar al módulo
 
 1. Vaya a **Catálogo**.
-2. Haga clic en **01-01 Gestión de Calidad**.
+2. Haga clic en el módulo que corresponda:
+   - **01-01 Gestión de Calidad**,
+   - **01-02 Gestión Ambiental** o
+   - **01-03 Seguridad y Salud en el Trabajo**.
 
 ### Paso 2: Describir la necesidad
 
 En el campo de texto, explique con palabras sencillas lo que necesita la empresa.
 
-Ejemplo:
+Ejemplo (calidad):
 
 > "Necesitamos revisar si la empresa cumple con ISO 9001 y ordenar los documentos básicos del sistema de calidad."
+
+Ejemplo (ambiental):
+
+> "Necesitamos identificar los aspectos e impactos ambientales y definir controles para residuos y emisiones."
+
+Ejemplo (seguridad y salud en el trabajo):
+
+> "Necesitamos evaluar los peligros y riesgos de la operación y definir controles para prevenir incidentes."
 
 No se preocupe por usar términos técnicos. Lo importante es que se entienda la necesidad.
 
@@ -143,9 +341,9 @@ Marque uno o varios servicios que se parezcan a lo que necesita.
 
 Puede seleccionar servicios de distintos componentes. Por ejemplo:
 
-- Diagnóstico ISO 9001 completo o por cláusula.
-- Evaluación de brechas de calidad.
-- Diseño e implementación SGC.
+- En **01-01**: diagnóstico ISO 9001, evaluación de brechas y diseño e implementación SGC.
+- En **01-02**: diagnóstico ISO 14001, identificación de aspectos e impactos y plan de manejo ambiental.
+- En **01-03**: diagnóstico ISO 45001, peligros y riesgos SGSST e higiene/salud ocupacional.
 
 Si un servicio seleccionado necesita aclaración, escriba el detalle en el campo correspondiente.
 
@@ -153,9 +351,9 @@ Si un servicio seleccionado necesita aclaración, escriba el detalle en el campo
 
 Estos campos ayudan a NEP a entender mejor la solicitud:
 
-- **Alcance**: si es sistema completo, una cláusula, un documento, etc.
-- **Norma**: por ejemplo ISO 9001.
-- **Edición**: por ejemplo ISO 9001:2015.
+- **Alcance**: si es sistema completo, una cláusula, un documento, un servicio puntual, etc.
+- **Norma**: por ejemplo ISO 9001, ISO 14001 o ISO 45001.
+- **Edición**: por ejemplo ISO 9001:2015, ISO 14001:2015 o ISO 45001:2018.
 - **Cláusula**: la sección de la norma, si aplica.
 - **Tipo de asistencia**: consultoría, auditoría, formación, inspección, etc.
 - **Clase de documento**: manual, procedimiento, formato, plan, informe, etc.
@@ -178,9 +376,9 @@ Reglas:
 
 ### Paso 6: Revisar
 
-1. Haga clic en **Revisar**.
+1. Haga clic en **Revisar solicitud**.
 2. Verifique la información: texto, servicios seleccionados y archivos.
-3. Si necesita cambiar algo, haga clic en **Volver**.
+3. Si necesita cambiar algo, haga clic en **Volver a editar**.
 
 ### Paso 7: Enviar
 
@@ -190,7 +388,7 @@ Reglas:
 
 ### Cancelar una solicitud
 
-Si hace clic en **Cancelar**, el sistema limpia el borrador y no guarda ningún registro.
+Si hace clic en **Cancelar**, el sistema le pedirá confirmación. Si confirma, limpia el borrador y no guarda ningún registro.
 
 ## 8. Consultar solicitudes
 
@@ -281,7 +479,7 @@ Use esta sección para mantener su información correcta.
 1. Entrar al sistema.
 2. Confirmar la empresa activa.
 3. Ir a **Catálogo**.
-4. Abrir **01-01 Gestión de Calidad**.
+4. Abrir **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental** o **01-03 Seguridad y Salud en el Trabajo**.
 5. Describir la necesidad y seleccionar servicios.
 6. Revisar y enviar el requerimiento.
 7. Hacer seguimiento en **Solicitudes** y **Casos**.

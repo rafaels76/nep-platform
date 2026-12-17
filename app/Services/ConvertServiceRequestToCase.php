@@ -58,7 +58,7 @@ class ConvertServiceRequestToCase
                 userId: $admin->id,
                 title: Str::limit($cleanTitle, 250, ''),
                 description: $this->buildDescription($request, $cleanDescription),
-                type: 'calidad',
+                type: $this->caseType($request),
                 channel: 'catalogo_web',
                 metadata: $this->metadata($request),
             ));
@@ -86,6 +86,15 @@ class ConvertServiceRequestToCase
         });
 
         return $case;
+    }
+
+    protected function caseType(ServiceRequest $request): string
+    {
+        return match (data_get($request->snapshot, 'module.code')) {
+            '01-02' => 'ambiental',
+            '01-03' => 'sst',
+            default => 'calidad',
+        };
     }
 
     protected function buildDescription(ServiceRequest $request, ?string $description): string

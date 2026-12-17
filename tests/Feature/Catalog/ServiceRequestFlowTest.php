@@ -51,11 +51,11 @@ class ServiceRequestFlowTest extends TestCase
             ->assertRedirect('/login');
     }
 
-    public function test_catalog_lists_five_families_and_eight_modules_with_only_quality_available(): void
+    public function test_catalog_lists_five_families_and_eight_modules_with_quality_environment_and_sst_available(): void
     {
         $this->assertSame(5, ServiceFamily::count());
         $this->assertSame(8, ServiceModule::count());
-        $this->assertSame(1, ServiceModule::where('is_available', true)->count());
+        $this->assertSame(3, ServiceModule::where('is_available', true)->count());
 
         $response = $this->actingAs($this->user)
             ->withSession($this->sessionFor($this->company))
@@ -65,7 +65,11 @@ class ServiceRequestFlowTest extends TestCase
             ->assertSee('Catálogo de servicios')
             ->assertSee('Sistemas de Gestión, Normas y Cumplimiento')
             ->assertSee('Gestión de Calidad')
+            ->assertSee('Gestión Ambiental')
+            ->assertSee('Seguridad y Salud en el Trabajo')
             ->assertSee('01-01')
+            ->assertSee('01-02')
+            ->assertSee('01-03')
             ->assertSee('05-01')
             ->assertSee('Próximamente');
     }
@@ -74,7 +78,7 @@ class ServiceRequestFlowTest extends TestCase
     {
         $this->actingAs($this->user)
             ->withSession($this->sessionFor($this->company))
-            ->get(route('catalogo.show', ['family' => '01', 'module' => '01-02']))
+            ->get(route('catalogo.show', ['family' => '01', 'module' => '01-04']))
             ->assertNotFound();
     }
 
@@ -305,5 +309,75 @@ class ServiceRequestFlowTest extends TestCase
             ->assertHasErrors(['freeText']);
 
         $this->assertDatabaseCount('service_requests', 0);
+    }
+
+    public function test_environmental_module_can_be_submitted_with_service_and_norm(): void
+    {
+        $environmentModule = ServiceModule::where('code', '01-02')->firstOrFail();
+        $environmentFamily = $environmentModule->family;
+        $offering = ServiceOffering::where('code', '01-02-A-A01')->firstOrFail();
+        $norm = Norm::where('code', 'ISO 14001')->firstOrFail();
+        $edition = $norm->editions()->where('label', 'ISO 14001:2015')->firstOrFail();
+        $clause = $edition->clauses()->where('code', '6')->firstOrFail();
+
+        Livewire::actingAs($this->user)
+            ->test(Show::class, ['family' => $environmentFamily, 'module' => $environmentModule])
+            ->set('freeText', 'Necesitamos un diagnóstico ambiental inicial.')
+            ->set('selected', [$offering->id])
+            ->set('details', [$offering->id => 'Enfocado en planificación ambiental'])
+            ->set('normId', $norm->id)
+            ->set('editionId', $edition->id)
+            ->set('clauseId', $clause->id)
+            ->set('scope', 'componente')
+            ->set('assistanceType', 'consultoria')
+            ->call('submit')
+            ->assertHasNoErrors()
+            ->assertRedirect();
+
+        $request = ServiceRequest::with('selections')->firstOrFail();
+
+        $this->assertSame('01-02', $request->snapshot['module']['code']);
+        $this->assertSame('Gestión Ambiental', $request->snapshot['module']['name']);
+        $this->assertSame('ISO 14001', $request->snapshot['filters']['norm']['code']);
+        $this->assertSame('ISO 14001:2015', $request->snapshot['filters']['edition']['label']);
+        $this->assertSame('6', $request->snapshot['filters']['clause']['code']);
+        $this->assertSame('01-02-A-A01', $request->selections->first()->service_code);
+        $this->assertSame('Enfocado en planificación ambiental', $request->selections->first()->details);
+        $this->assertDatabaseCount('operational_cases', 0);
+    }
+
+    public function test_sst_module_can_be_submitted_with_service_and_norm(): void
+    {
+        $sstModule = ServiceModule::where('code', '01-03')->firstOrFail();
+        $sstFamily = $sstModule->family;
+        $offering = ServiceOffering::where('code', '01-03-A-A01')->firstOrFail();
+        $norm = Norm::where('code', 'ISO 45001')->firstOrFail();
+        $edition = $norm->editions()->where('label', 'ISO 45001:2018')->firstOrFail();
+        $clause = $edition->clauses()->where('code', '6')->firstOrFail();
+
+        Livewire::actingAs($this->user)
+            ->test(Show::class, ['family' => $sstFamily, 'module' => $sstModule])
+            ->set('freeText', 'Necesitamos diagnóstico SST y evaluación de riesgos.')
+            ->set('selected', [$offering->id])
+            ->set('details', [$offering->id => 'Enfocado en planificación SST'])
+            ->set('normId', $norm->id)
+            ->set('editionId', $edition->id)
+            ->set('clauseId', $clause->id)
+            ->set('scope', 'componente')
+            ->set('assistanceType', 'consultoria')
+            ->call('submit')
+            ->assertHasNoErrors()
+            ->assertRedirect();
+
+        $request = ServiceRequest::with('selections')->firstOrFail();
+
+        $this->assertSame('01-03', $request->snapshot['module']['code']);
+        $this->assertSame('Seguridad y Salud en el Trabajo', $request->snapshot['module']['name']);
+        $this->assertSame('ISO 45001', $request->snapshot['filters']['norm']['code']);
+        $this->assertSame('ISO 45001:2018', $request->snapshot['filters']['edition']['label']);
+        $this->assertSame('6', $request->snapshot['filters']['clause']['code']);
+        $this->assertSame('01-03-A-A01', $request->selections->first()->service_code);
+        $this->assertSame('Enfocado en planificación SST', $request->selections->first()->details);
+        $this->assertDatabaseCount('operational_cases', 0);
     }
 }
