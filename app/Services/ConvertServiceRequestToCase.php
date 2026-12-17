@@ -93,6 +93,7 @@ class ConvertServiceRequestToCase
         return match (data_get($request->snapshot, 'module.code')) {
             '01-02' => 'ambiental',
             '01-03' => 'sst',
+            '01-04' => 'integrado',
             default => 'calidad',
         };
     }

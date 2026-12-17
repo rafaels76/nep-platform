@@ -175,6 +175,26 @@ class ServiceRequestQueueTest extends TestCase
         $this->assertSame('01-03', $case->metadata['module']['code']);
     }
 
+    public function test_integrated_request_is_converted_with_integrated_case_type(): void
+    {
+        $integratedModule = ServiceModule::where('code', '01-04')->firstOrFail();
+        $request = $this->submitRequest($this->user, $this->company, $integratedModule, [
+            'free_text' => 'Necesitamos integrar calidad, ambiente y SST en un SIG.',
+        ]);
+
+        $this->activateCompany($this->admin, $this->company);
+
+        Livewire::actingAs($this->admin)
+            ->test(AdminRequestsShow::class, ['serviceRequest' => $request])
+            ->call('convert')
+            ->assertHasNoErrors();
+
+        $case = OperationalCase::firstOrFail();
+
+        $this->assertSame('integrado', $case->type);
+        $this->assertSame('01-04', $case->metadata['module']['code']);
+    }
+
     public function test_a_request_cannot_be_converted_twice(): void
     {
         $request = $this->submitRequest($this->user, $this->company, $this->module, [

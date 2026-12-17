@@ -20,7 +20,7 @@ Antes de usar el sistema, conviene conocer estos términos:
 
 - **Empresa activa**: es la empresa con la que estás trabajando en ese momento. Lo que ves y registras se asocia a esa empresa.
 - **Catálogo**: lista de servicios que NEP ofrece, organizada por familias y módulos.
-- **Módulo**: parte de una familia de servicios. Actualmente están disponibles los módulos **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental** y **01-03 Seguridad y Salud en el Trabajo**.
+- **Módulo**: parte de una familia de servicios. Actualmente están disponibles los módulos **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental**, **01-03 Seguridad y Salud en el Trabajo** y **01-04 Sistemas Integrados de Gestión**.
 - **Solicitud**: es el requerimiento que envía la empresa desde el catálogo. Enviar una solicitud no crea un contrato automáticamente; primero NEP la revisa.
 - **Caso**: es el seguimiento interno del trabajo. Un caso puede nacer de una solicitud o crearse directamente.
 - **Estado**: indica en qué momento va una solicitud o un caso.
@@ -107,8 +107,9 @@ El catálogo permite conocer qué servicios ofrece NEP.
    - **01-01 Gestión de Calidad**
    - **01-02 Gestión Ambiental**
    - **01-03 Seguridad y Salud en el Trabajo**
+   - **01-04 Sistemas Integrados de Gestión**
 
-Los tres módulos están disponibles actualmente para consultar y enviar solicitudes.
+Los cuatro módulos de la Familia 01 están disponibles actualmente para consultar y enviar solicitudes.
 
 ### 6.2. Qué contiene el módulo 01-01 Gestión de Calidad
 
@@ -299,23 +300,57 @@ Si no conoce estos datos, déjelos en **Por definir**. NEP puede ayudar a clasif
 - Si corresponde, la solicitud puede pasar a **En revisión**, **Clasificado** o **Convertido en caso**.
 - Puede hacer seguimiento en el menú **Solicitudes**.
 
-### 6.6. Importante
+### 6.6. Qué contiene el módulo 01-04 Sistemas Integrados de Gestión
+
+Este módulo está orientado a integrar dos o más sistemas de gestión (calidad, ambiente, SST u otros aplicables) bajo un enfoque común, conservando los requisitos y evidencias propios de cada norma. Está organizado en componentes:
+
+- **A. Diagnóstico y Evaluación**: diagnóstico conjunto de sistemas y evaluación de brechas, integración de requisitos y madurez.
+- **B. Diseño, Desarrollo e Implementación**: diseño e implementación del SIG, manual/políticas/objetivos integrados, procesos/procedimientos/matrices consolidados e integración de sistemas existentes conservando evidencias particulares.
+- **C. Gestión y Control Operacional**: controles, planes y registros integrados por especialidad; gestión común de obligaciones, riesgos y programas compatibles; operación simultánea de controles propios de cada norma.
+- **D. Auditorías, Desempeño y Mejora**: auditorías integradas y programas multiespecialidad, indicadores, revisiones por la Dirección, no conformidades y seguimiento de hallazgos/evidencia cruzada.
+- **E. Consultoría, Capacitación, Mantenimiento y Servicios Especializados**: consultoría, formación y mantenimiento del SIG, actualización/integración de nuevos requisitos o normas y apoyo a certificaciones integradas.
+
+Ejemplos de servicios: diagnóstico conjunto de dos o más sistemas; evaluación de brechas e integración de requisitos; diseño e implementación SIG completo o parcial; manual SIG y políticas/objetivos integrados; planes/procesos/matrices consolidados; controles/planes/registros integrados; auditorías integradas; indicadores y mejora integrada; consultoría, formación y apoyo a certificaciones integradas.
+
+Si no está seguro, puede usar la opción **Otro / No estoy seguro** y describir su necesidad.
+
+#### Cuándo conviene usarlo
+
+- La empresa quiere unificar calidad, ambiente y/o SST en un solo sistema de gestión.
+- Necesita evaluar brechas e integrar requisitos de varias normas (por ejemplo ISO 9001, ISO 14001 e ISO 45001).
+- Quiere consolidar documentos, controles y registros sin perder la especialización de cada disciplina.
+- Necesita auditorías integradas o apoyo para una certificación integrada.
+
+#### Cómo describir la necesidad (ejemplo)
+
+> "Queremos integrar nuestro sistema de calidad y de ambiente en un SIG, manteniendo los controles propios de cada norma y preparando una auditoría integrada."
+
+#### Filtros útiles para solicitudes SIG
+
+- **Alcance**: sistema completo, componente, documento, servicio puntual o parcial.
+- **Norma/edición/cláusula**: seleccione la norma de referencia principal (por ejemplo ISO 9001, ISO 14001 o ISO 45001) si aplica; si la necesidad cubre varias normas, indíquelo en el texto.
+- **Tipo de asistencia**: consultoría, auditoría, formación, desarrollo documental, etc.
+
+Si no conoce estos datos, déjelos en **Por definir**.
+
+### 6.7. Importante
 
 - Navegar por el catálogo **no crea** solicitudes, casos ni contratos.
 - Solo se crea una solicitud cuando usted completa el formulario y pulsa **Enviar requerimiento**.
 - Los módulos que aparecen como **Próximamente** todavía no están habilitados para solicitudes.
 
-## 7. Cómo enviar una solicitud de servicio (módulos 01-01, 01-02 y 01-03)
+## 7. Cómo enviar una solicitud de servicio (módulos 01-01, 01-02, 01-03 y 01-04)
 
-Esta es la tarea más importante para registrar una necesidad de la empresa. El flujo es el mismo para los módulos **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental** y **01-03 Seguridad y Salud en el Trabajo**.
+Esta es la tarea más importante para registrar una necesidad de la empresa. El flujo es el mismo para los módulos **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental**, **01-03 Seguridad y Salud en el Trabajo** y **01-04 Sistemas Integrados de Gestión**.
 
 ### Paso 1: Entrar al módulo
 
 1. Vaya a **Catálogo**.
 2. Haga clic en el módulo que corresponda:
    - **01-01 Gestión de Calidad**,
-   - **01-02 Gestión Ambiental** o
-   - **01-03 Seguridad y Salud en el Trabajo**.
+   - **01-02 Gestión Ambiental**,
+   - **01-03 Seguridad y Salud en el Trabajo** o
+   - **01-04 Sistemas Integrados de Gestión**.
 
 ### Paso 2: Describir la necesidad
 
@@ -344,6 +379,7 @@ Puede seleccionar servicios de distintos componentes. Por ejemplo:
 - En **01-01**: diagnóstico ISO 9001, evaluación de brechas y diseño e implementación SGC.
 - En **01-02**: diagnóstico ISO 14001, identificación de aspectos e impactos y plan de manejo ambiental.
 - En **01-03**: diagnóstico ISO 45001, peligros y riesgos SGSST e higiene/salud ocupacional.
+- En **01-04**: diagnóstico conjunto de sistemas, evaluación de brechas y diseño/implementación de un SIG.
 
 Si un servicio seleccionado necesita aclaración, escriba el detalle en el campo correspondiente.
 
@@ -479,7 +515,7 @@ Use esta sección para mantener su información correcta.
 1. Entrar al sistema.
 2. Confirmar la empresa activa.
 3. Ir a **Catálogo**.
-4. Abrir **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental** o **01-03 Seguridad y Salud en el Trabajo**.
+4. Abrir **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental**, **01-03 Seguridad y Salud en el Trabajo** o **01-04 Sistemas Integrados de Gestión**.
 5. Describir la necesidad y seleccionar servicios.
 6. Revisar y enviar el requerimiento.
 7. Hacer seguimiento en **Solicitudes** y **Casos**.

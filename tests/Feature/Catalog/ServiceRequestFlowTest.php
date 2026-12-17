@@ -51,11 +51,11 @@ class ServiceRequestFlowTest extends TestCase
             ->assertRedirect('/login');
     }
 
-    public function test_catalog_lists_five_families_and_eight_modules_with_quality_environment_and_sst_available(): void
+    public function test_catalog_lists_five_families_and_eight_modules_with_family_01_available(): void
     {
         $this->assertSame(5, ServiceFamily::count());
         $this->assertSame(8, ServiceModule::count());
-        $this->assertSame(3, ServiceModule::where('is_available', true)->count());
+        $this->assertSame(4, ServiceModule::where('is_available', true)->count());
 
         $response = $this->actingAs($this->user)
             ->withSession($this->sessionFor($this->company))
@@ -67,9 +67,11 @@ class ServiceRequestFlowTest extends TestCase
             ->assertSee('Gestión de Calidad')
             ->assertSee('Gestión Ambiental')
             ->assertSee('Seguridad y Salud en el Trabajo')
+            ->assertSee('Sistemas Integrados de Gestión')
             ->assertSee('01-01')
             ->assertSee('01-02')
             ->assertSee('01-03')
+            ->assertSee('01-04')
             ->assertSee('05-01')
             ->assertSee('Próximamente');
     }
@@ -78,7 +80,7 @@ class ServiceRequestFlowTest extends TestCase
     {
         $this->actingAs($this->user)
             ->withSession($this->sessionFor($this->company))
-            ->get(route('catalogo.show', ['family' => '01', 'module' => '01-04']))
+            ->get(route('catalogo.show', ['family' => '02', 'module' => '02-01']))
             ->assertNotFound();
     }
 
@@ -378,6 +380,41 @@ class ServiceRequestFlowTest extends TestCase
         $this->assertSame('6', $request->snapshot['filters']['clause']['code']);
         $this->assertSame('01-03-A-A01', $request->selections->first()->service_code);
         $this->assertSame('Enfocado en planificación SST', $request->selections->first()->details);
+        $this->assertDatabaseCount('operational_cases', 0);
+    }
+
+    public function test_integrated_module_can_be_submitted_with_service_and_norm(): void
+    {
+        $integratedModule = ServiceModule::where('code', '01-04')->firstOrFail();
+        $integratedFamily = $integratedModule->family;
+        $offering = ServiceOffering::where('code', '01-04-A-A01')->firstOrFail();
+        $norm = Norm::where('code', 'ISO 9001')->firstOrFail();
+        $edition = $norm->editions()->where('label', 'ISO 9001:2015')->firstOrFail();
+        $clause = $edition->clauses()->where('code', '6')->firstOrFail();
+
+        Livewire::actingAs($this->user)
+            ->test(Show::class, ['family' => $integratedFamily, 'module' => $integratedModule])
+            ->set('freeText', 'Necesitamos integrar calidad, ambiente y SST en un solo sistema.')
+            ->set('selected', [$offering->id])
+            ->set('details', [$offering->id => 'Alcance inicial para diagnóstico conjunto'])
+            ->set('normId', $norm->id)
+            ->set('editionId', $edition->id)
+            ->set('clauseId', $clause->id)
+            ->set('scope', 'sistema_completo')
+            ->set('assistanceType', 'consultoria')
+            ->call('submit')
+            ->assertHasNoErrors()
+            ->assertRedirect();
+
+        $request = ServiceRequest::with('selections')->firstOrFail();
+
+        $this->assertSame('01-04', $request->snapshot['module']['code']);
+        $this->assertSame('Sistemas Integrados de Gestión', $request->snapshot['module']['name']);
+        $this->assertSame('ISO 9001', $request->snapshot['filters']['norm']['code']);
+        $this->assertSame('ISO 9001:2015', $request->snapshot['filters']['edition']['label']);
+        $this->assertSame('6', $request->snapshot['filters']['clause']['code']);
+        $this->assertSame('01-04-A-A01', $request->selections->first()->service_code);
+        $this->assertSame('Alcance inicial para diagnóstico conjunto', $request->selections->first()->details);
         $this->assertDatabaseCount('operational_cases', 0);
     }
 }

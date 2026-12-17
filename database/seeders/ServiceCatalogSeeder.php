@@ -43,6 +43,7 @@ class ServiceCatalogSeeder extends Seeder
         $this->seedQualityServices();
         $this->seedEnvironmentalServices();
         $this->seedOccupationalHealthServices();
+        $this->seedIntegratedManagementServices();
         $this->seedNorms();
         $this->seedEnvironmentalNorms();
         $this->seedOccupationalHealthNorms();
@@ -60,7 +61,7 @@ class ServiceCatalogSeeder extends Seeder
                     ['code' => '01-01', 'name' => 'Gestión de Calidad', 'available' => true],
                     ['code' => '01-02', 'name' => 'Gestión Ambiental', 'available' => true],
                     ['code' => '01-03', 'name' => 'Seguridad y Salud en el Trabajo', 'available' => true],
-                    ['code' => '01-04', 'name' => 'Sistemas Integrados de Gestión', 'available' => false],
+                    ['code' => '01-04', 'name' => 'Sistemas Integrados de Gestión', 'available' => true],
                 ],
             ],
             [
@@ -209,6 +210,41 @@ class ServiceCatalogSeeder extends Seeder
                 ['E02', 'Mantenimiento/actualización del SGSST', 'Mantenimiento y actualización del sistema de gestión SST.'],
                 ['E03', 'Coordinación de prestadores médicos preventivos habilitados', 'Coordinación de prestadores médicos preventivos habilitados según el alcance contratado.'],
                 ['E04', 'Apoyo a preparación para certificación ISO 45001', 'Acompañamiento para la preparación hacia la certificación ISO 45001.'],
+            ],
+        ];
+
+        $this->seedModuleServices($module, $services);
+    }
+
+    private function seedIntegratedManagementServices(): void
+    {
+        $module = ServiceModule::where('code', '01-04')->firstOrFail();
+
+        $services = [
+            'A' => [
+                ['A01', 'Diagnóstico conjunto de dos o más sistemas', 'Diagnóstico conjunto de dos o más sistemas de gestión (calidad, ambiente, SST u otros aplicables).'],
+                ['A02', 'Evaluación de brechas, integración de requisitos y madurez', 'Evaluación de brechas, integración de requisitos normativos y nivel de madurez del sistema integrado.'],
+            ],
+            'B' => [
+                ['B01', 'Diseño e implementación SIG completo o parcial', 'Diseño e implementación de un Sistema Integrado de Gestión completo o parcial según el alcance acordado.'],
+                ['B02', 'Manual SIG y políticas/objetivos integrados cuando se contraten', 'Elaboración de manual SIG y políticas/objetivos integrados cuando se contraten como entregables.'],
+                ['B03', 'Planes, procesos, procedimientos y matrices consolidados', 'Definición de planes, procesos, procedimientos y matrices consolidadas para operar el SIG.'],
+                ['B04', 'Integración de sistemas existentes con conservación de evidencias particulares', 'Integración de sistemas existentes conservando evidencias y controles particulares de cada disciplina.'],
+            ],
+            'C' => [
+                ['C01', 'Controles, planes y registros integrados por especialidad', 'Controles, planes y registros integrados que consideran las especialidades aplicables.'],
+                ['C02', 'Gestión común de obligaciones, riesgos y programas compatibles', 'Gestión común de obligaciones, riesgos y programas compatibles entre sistemas.'],
+                ['C03', 'Operación simultánea de controles propios de cada norma sin perder especialización', 'Operación coordinada de controles propios de cada norma, manteniendo la especialización técnica.'],
+            ],
+            'D' => [
+                ['D01', 'Auditorías integradas y programas de auditoría multiespecialidad', 'Auditorías integradas y programas de auditoría multiespecialidad.'],
+                ['D02', 'Indicadores, revisiones por Dirección, NC y mejora integrada', 'Seguimiento de indicadores, revisiones por la Dirección, no conformidades y mejora integrada.'],
+                ['D03', 'Seguimiento de hallazgos normativos múltiples y evidencia cruzada', 'Seguimiento de hallazgos de múltiples normas y gestión de evidencia cruzada.'],
+            ],
+            'E' => [
+                ['E01', 'Consultoría, formación y mantenimiento de SIG', 'Consultoría, formación y mantenimiento del Sistema Integrado de Gestión.'],
+                ['E02', 'Actualización e integración de nuevos requisitos o normas', 'Actualización e integración de nuevos requisitos o normas al SIG.'],
+                ['E03', 'Apoyo a certificaciones integradas y otros servicios relacionados', 'Acompañamiento para certificaciones integradas y otros servicios relacionados con el SIG.'],
             ],
         ];
 
