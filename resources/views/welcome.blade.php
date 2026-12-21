@@ -27,11 +27,21 @@
                 Iniciar sesión
             </a>
 
-            @if (Route::has('register'))
-                <a href="{{ route('register') }}"
-                   class="mt-4 inline-flex items-center text-sm text-indigo-600 hover:text-indigo-800 hover:underline">
-                    Registrarme como freelancer
-                </a>
+            @if (Route::has('register') || Route::has('register.company'))
+                <div class="mt-4 flex flex-col items-center gap-2">
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}"
+                           class="inline-flex items-center text-sm text-indigo-600 hover:text-indigo-800 hover:underline">
+                            Registrarme como freelancer
+                        </a>
+                    @endif
+                    @if (Route::has('register.company'))
+                        <a href="{{ route('register.company') }}"
+                           class="inline-flex items-center text-sm text-indigo-600 hover:text-indigo-800 hover:underline">
+                            Registrar mi empresa
+                        </a>
+                    @endif
+                </div>
             @endif
 
             <p class="mt-4 text-xs text-gray-400">

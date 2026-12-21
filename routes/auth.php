@@ -13,6 +13,12 @@ Route::middleware('guest')->group(function () {
     Volt::route('register', 'pages.auth.register')
         ->name('register');
 
+    // Registro público de empresas: crea la empresa, su usuario principal y
+    // le asigna el rol "empresa". Los roles de la empresa se provisionan igual
+    // que en el formulario interno de administración.
+    Volt::route('registro-empresa', 'pages.auth.register-company')
+        ->name('register.company');
+
     Volt::route('forgot-password', 'pages.auth.forgot-password')
         ->name('password.request');
 

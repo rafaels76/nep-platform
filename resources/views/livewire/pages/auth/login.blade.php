@@ -28,14 +28,27 @@ new #[Layout('layouts.guest')] class extends Component
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    @if (Route::has('register'))
-        <p class="mb-4 text-sm text-gray-600">
-            ¿Eres freelancer?
-            <a class="underline text-indigo-600 hover:text-indigo-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
-               href="{{ route('register') }}" wire:navigate>
-                Regístrate aquí
-            </a>
-        </p>
+    @if (Route::has('register') || Route::has('register.company'))
+        <div class="mb-4 space-y-1 text-sm text-gray-600">
+            @if (Route::has('register'))
+                <p>
+                    ¿Eres freelancer?
+                    <a class="underline text-indigo-600 hover:text-indigo-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                       href="{{ route('register') }}" wire:navigate>
+                        Regístrate aquí
+                    </a>
+                </p>
+            @endif
+            @if (Route::has('register.company'))
+                <p>
+                    ¿Representas a una empresa?
+                    <a class="underline text-indigo-600 hover:text-indigo-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                       href="{{ route('register.company') }}" wire:navigate>
+                        Registrar empresa
+                    </a>
+                </p>
+            @endif
+        </div>
     @endif
 
     <form wire:submit="login">
