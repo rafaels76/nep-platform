@@ -28,6 +28,16 @@ new #[Layout('layouts.guest')] class extends Component
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+    @if (Route::has('register'))
+        <p class="mb-4 text-sm text-gray-600">
+            ¿Eres freelancer?
+            <a class="underline text-indigo-600 hover:text-indigo-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+               href="{{ route('register') }}" wire:navigate>
+                Regístrate aquí
+            </a>
+        </p>
+    @endif
+
     <form wire:submit="login">
         <!-- Email Address -->
         <div>

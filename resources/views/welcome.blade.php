@@ -27,8 +27,15 @@
                 Iniciar sesión
             </a>
 
+            @if (Route::has('register'))
+                <a href="{{ route('register') }}"
+                   class="mt-4 inline-flex items-center text-sm text-indigo-600 hover:text-indigo-800 hover:underline">
+                    Registrarme como freelancer
+                </a>
+            @endif
+
             <p class="mt-4 text-xs text-gray-400">
-                ¿Necesitas acceso? Solicítalo al administrador de tu organización.
+                Si representas a una empresa, solicita el acceso al administrador de tu organización.
             </p>
         </main>
 

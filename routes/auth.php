@@ -5,9 +5,13 @@ use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 
 Route::middleware('guest')->group(function () {
-    // El registro público está cerrado: las cuentas las crea el administrador.
     Volt::route('login', 'pages.auth.login')
         ->name('login');
+
+    // Registro público exclusivo para freelancers. La vinculación con empresas
+    // y la asignación de roles siguen haciéndose desde el formulario interno.
+    Volt::route('register', 'pages.auth.register')
+        ->name('register');
 
     Volt::route('forgot-password', 'pages.auth.forgot-password')
         ->name('password.request');
