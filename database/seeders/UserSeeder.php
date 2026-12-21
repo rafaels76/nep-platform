@@ -14,8 +14,7 @@ class UserSeeder extends Seeder
     {
         $registrar = app(PermissionRegistrar::class);
 
-        $company1 = Company::where('tax_id', 'TEST-0001')->first();
-        $company2 = Company::where('tax_id', 'TEST-0002')->first();
+        $company = Company::where('tax_id', 'TEST-0001')->firstOrFail();
 
         // Administrador (acceso global)
         $admin = User::firstOrCreate(
@@ -27,11 +26,12 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
-        $admin->companies()->syncWithoutDetaching([$company1->id => ['role' => 'owner']]);
+        $admin->companies()->syncWithoutDetaching([$company->id => ['role' => 'owner']]);
         $registrar->setPermissionsTeamId(0);
+        $admin->unsetRelation('roles')->unsetRelation('permissions');
         $admin->assignRole('admin');
 
-        // Usuario de empresa
+        // Usuario de la empresa de prueba
         $empresaUser = User::firstOrCreate(
             ['email' => 'empresa@nep.test'],
             [
@@ -41,11 +41,12 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
-        $empresaUser->companies()->syncWithoutDetaching([$company1->id => ['role' => 'empresa']]);
-        $registrar->setPermissionsTeamId($company1->id);
+        $empresaUser->companies()->syncWithoutDetaching([$company->id => ['role' => 'empresa']]);
+        $registrar->setPermissionsTeamId($company->id);
+        $empresaUser->unsetRelation('roles')->unsetRelation('permissions');
         $empresaUser->assignRole('empresa');
 
-        // Freelancer con roles distintos según la empresa
+        // Único freelancer de prueba
         $freelancer = User::firstOrCreate(
             ['email' => 'freelancer@nep.test'],
             [
@@ -55,16 +56,9 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
-
-        $freelancer->companies()->syncWithoutDetaching([
-            $company1->id => ['role' => 'freelancer'],
-            $company2->id => ['role' => 'freelancer-senior'],
-        ]);
-
-        $registrar->setPermissionsTeamId($company1->id);
+        $freelancer->companies()->syncWithoutDetaching([$company->id => ['role' => 'freelancer']]);
+        $registrar->setPermissionsTeamId($company->id);
+        $freelancer->unsetRelation('roles')->unsetRelation('permissions');
         $freelancer->assignRole('freelancer');
-
-        $registrar->setPermissionsTeamId($company2->id);
-        $freelancer->assignRole('freelancer-senior');
     }
 }
