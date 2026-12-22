@@ -15,16 +15,18 @@
     <input
         type="search"
         wire:model.live.debounce.300ms="search"
-        placeholder="Buscar por nombre, razón social o identificación fiscal"
+        placeholder="Buscar por código, nombre, razón social o identificación fiscal"
         class="mb-4 w-full max-w-md rounded border-gray-300 text-sm"
     >
 
     <table class="min-w-full divide-y divide-gray-200">
         <thead>
             <tr>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Código</th>
                 <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Empresa</th>
                 <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Identificación fiscal</th>
-                <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Estado</th>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Ubicación</th>
+                <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Estatus</th>
                 <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Usuarios</th>
                 <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Casos</th>
                 <th class="px-4 py-2 text-left text-sm font-medium text-gray-500">Acciones</th>
@@ -33,6 +35,7 @@
         <tbody class="divide-y divide-gray-100">
             @forelse ($companies as $company)
                 <tr wire:key="company-{{ $company->id }}">
+                    <td class="px-4 py-2 text-sm text-gray-500">{{ $company->code ?? '—' }}</td>
                     <td class="px-4 py-2 text-sm">
                         {{ $company->name }}
                         @if ($company->legal_name)
@@ -40,6 +43,9 @@
                         @endif
                     </td>
                     <td class="px-4 py-2 text-sm">{{ $company->tax_id ?? '—' }}</td>
+                    <td class="px-4 py-2 text-sm">
+                        {{ collect([$company->city, $company->countryState?->name, $company->country?->name])->filter()->implode(', ') ?: '—' }}
+                    </td>
                     <td class="px-4 py-2 text-sm">
                         @php
                             $badge = match ($company->status) {
@@ -58,7 +64,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="px-4 py-6 text-center text-sm text-gray-400">No hay empresas que coincidan.</td>
+                    <td colspan="8" class="px-4 py-6 text-center text-sm text-gray-400">No hay empresas que coincidan.</td>
                 </tr>
             @endforelse
         </tbody>

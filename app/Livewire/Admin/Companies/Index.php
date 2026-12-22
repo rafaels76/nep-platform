@@ -27,8 +27,10 @@ class Index extends Component
 
         $companies = Company::query()
             ->withCount(['users', 'cases'])
+            ->with(['country', 'countryState'])
             ->when($term !== '', fn ($query) => $query->where(function ($q) use ($term) {
-                $q->where('name', 'like', "%{$term}%")
+                $q->where('code', 'like', "%{$term}%")
+                    ->orWhere('name', 'like', "%{$term}%")
                     ->orWhere('legal_name', 'like', "%{$term}%")
                     ->orWhere('tax_id', 'like', "%{$term}%");
             }))

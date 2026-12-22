@@ -16,6 +16,7 @@ class Form extends Component
 {
     public ?Company $company = null;
 
+    public string $code = '';
     public string $name = '';
     public string $legal_name = '';
     public string $tax_id = '';
@@ -31,6 +32,7 @@ class Form extends Component
 
         if ($company?->exists) {
             $this->company = $company;
+            $this->code = $company->code ?? '';
             $this->name = $company->name;
             $this->legal_name = $company->legal_name ?? '';
             $this->tax_id = $company->tax_id ?? '';
@@ -52,6 +54,14 @@ class Form extends Component
     public function save(CompanyRoleProvisioner $provisioner)
     {
         $data = $this->validate([
+            'code' => [
+                'nullable',
+                'string',
+                'max:50',
+                Rule::unique('companies', 'code')
+                    ->ignore($this->company?->id)
+                    ->whereNull('deleted_at'),
+            ],
             'name' => ['required', 'string', 'max:255'],
             'legal_name' => ['nullable', 'string', 'max:255'],
             'tax_id' => [
@@ -73,6 +83,7 @@ class Form extends Component
             ],
         ]);
 
+        $data['code'] = $data['code'] ?: null;
         $data['legal_name'] = $data['legal_name'] ?: null;
         $data['address'] = $data['address'] ?: null;
         $data['city'] = $data['city'] ?: null;

@@ -3,6 +3,7 @@
 namespace Tests\Feature\Admin;
 
 use App\Livewire\Admin\Companies\Form;
+use App\Livewire\Admin\Companies\Index as CompaniesIndex;
 use App\Models\Company;
 use App\Models\Country;
 use App\Models\CountryState;
@@ -25,6 +26,7 @@ class CompanyFormTest extends TestCase
         $company = $this->provisionCompany('Empresa X');
         $admin = $this->adminUser();
         $company->update([
+            'code' => 'EMP-TEST-1',
             'legal_name' => 'Empresa X CA',
             'tax_id' => 'J-999',
             'address' => 'Calle 1',
@@ -36,6 +38,7 @@ class CompanyFormTest extends TestCase
 
         $html = Livewire::actingAs($admin)
             ->test(Form::class, ['company' => $company])
+            ->assertSet('code', 'EMP-TEST-1')
             ->assertSet('name', 'Empresa X')
             ->assertSet('legal_name', 'Empresa X CA')
             ->assertSet('tax_id', 'J-999')
@@ -65,6 +68,7 @@ class CompanyFormTest extends TestCase
 
         Livewire::actingAs($admin)
             ->test(Form::class, ['company' => $company])
+            ->set('code', 'EMP-TEST-2')
             ->set('address', 'Av. 2')
             ->set('city', 'Maracaibo')
             ->set('country_state_id', $zulia->id)
@@ -72,9 +76,35 @@ class CompanyFormTest extends TestCase
             ->assertHasNoErrors();
 
         $company->refresh();
+        $this->assertSame('EMP-TEST-2', $company->code);
         $this->assertSame('Av. 2', $company->address);
         $this->assertSame('Maracaibo', $company->city);
         $this->assertSame($ve->id, $company->country_id);
         $this->assertSame($zulia->id, $company->country_state_id);
+    }
+
+    public function test_admin_index_shows_code_and_location_and_searches_by_code(): void
+    {
+        $this->seed(GeoSeeder::class);
+        $ve = Country::where('iso2', 'VE')->firstOrFail();
+        $miranda = CountryState::where('country_id', $ve->id)->where('name', 'Miranda')->firstOrFail();
+
+        $company = $this->provisionCompany('Empresa Z');
+        $admin = $this->adminUser();
+        $company->update([
+            'code' => 'EMP-9999',
+            'tax_id' => 'J-777',
+            'city' => 'Los Teques',
+            'country_id' => $ve->id,
+            'country_state_id' => $miranda->id,
+        ]);
+
+        Livewire::actingAs($admin)
+            ->test(CompaniesIndex::class)
+            ->assertSee('EMP-9999')
+            ->assertSee('Los Teques, Miranda, Venezuela')
+            ->set('search', 'EMP-9999')
+            ->assertSee('Empresa Z')
+            ->assertDontSee('NEP Empresa Demo');
     }
 }

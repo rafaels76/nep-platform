@@ -16,6 +16,7 @@ class Company extends Model
     use HasUlids, SoftDeletes, LogsActivity;
 
     protected $fillable = [
+        'code',
         'name',
         'legal_name',
         'tax_id',
@@ -57,7 +58,7 @@ class Company extends Model
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['name', 'legal_name', 'tax_id', 'address', 'city', 'country_state_id', 'country_id', 'status'])
+            ->logOnly(['code', 'name', 'legal_name', 'tax_id', 'address', 'city', 'country_state_id', 'country_id', 'status'])
             ->logOnlyDirty()
             ->useLogName('company')
             ->dontSubmitEmptyLogs();

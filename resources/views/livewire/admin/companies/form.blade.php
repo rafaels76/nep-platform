@@ -3,6 +3,12 @@
 
     <form wire:submit="save" class="space-y-4">
         <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">ID / Código <span class="text-gray-400 font-normal">(opcional)</span></label>
+            <input type="text" wire:model="code" class="w-full rounded border-gray-300" placeholder="EMP-0001">
+            @error('code') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+        </div>
+
+        <div>
             <label class="block text-sm font-medium text-gray-700 mb-1">Nombre comercial</label>
             <input type="text" wire:model="name" class="w-full rounded border-gray-300">
             @error('name') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
