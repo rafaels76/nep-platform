@@ -18,15 +18,5 @@ class CompanySeeder extends Seeder
                 'metadata' => ['seed' => true],
             ]
         );
-
-        Company::firstOrCreate(
-            ['tax_id' => 'TEST-0002'],
-            [
-                'name' => 'NEP Empresa Demo 2',
-                'legal_name' => 'NEP Demo Legal 2 S.A.',
-                'status' => 'active',
-                'metadata' => ['seed' => true],
-            ]
-        );
     }
 }
