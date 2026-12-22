@@ -101,9 +101,10 @@ $fmt = fn ($date) => $date?->timezone('America/Caracas')->format('d/m/Y H:i');
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             @foreach ($statusCounts as $item)
             <a href="{{ route('casos.index', ['estado' => $item['status']->value]) }}"
-                class="{{ $statusStyles[$item['status']->value]['bar'] }}"
-                style="width: {{ round($item['total'] / $total * 100, 1) }}%"
-                title="{{ $item['status']->label() }}: {{ $item['total'] }}"></a>
+                class="block rounded border p-4 transition hover:shadow-sm {{ $statusStyles[$item['status']->value]['card'] }}">
+                <div class="text-sm">{{ $item['status']->label() }}</div>
+                <div class="mt-1 text-2xl font-semibold">{{ $item['total'] }}</div>
+            </a>
             @endforeach
         </div>
 
