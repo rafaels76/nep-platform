@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUlids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
@@ -14,7 +15,17 @@ class Company extends Model
 {
     use HasUlids, SoftDeletes, LogsActivity;
 
-    protected $fillable = ['name', 'legal_name', 'tax_id', 'status', 'metadata'];
+    protected $fillable = [
+        'name',
+        'legal_name',
+        'tax_id',
+        'address',
+        'city',
+        'country_state_id',
+        'country_id',
+        'status',
+        'metadata',
+    ];
 
     protected $casts = [
         'metadata' => 'array',
@@ -33,10 +44,20 @@ class Company extends Model
             ->withTimestamps();
     }
 
+    public function country(): BelongsTo
+    {
+        return $this->belongsTo(Country::class);
+    }
+
+    public function countryState(): BelongsTo
+    {
+        return $this->belongsTo(CountryState::class);
+    }
+
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()
-            ->logOnly(['name', 'legal_name', 'tax_id', 'status'])
+            ->logOnly(['name', 'legal_name', 'tax_id', 'address', 'city', 'country_state_id', 'country_id', 'status'])
             ->logOnlyDirty()
             ->useLogName('company')
             ->dontSubmitEmptyLogs();
