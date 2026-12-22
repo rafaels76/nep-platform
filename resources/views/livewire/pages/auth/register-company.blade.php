@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Company;
+use App\Models\Country;
+use App\Models\CountryState;
 use App\Models\User;
 use App\Services\CompanyRoleProvisioner;
 use Illuminate\Auth\Events\Registered;
@@ -18,11 +20,24 @@ new #[Layout('layouts.guest')] class extends Component
     public string $company_name = '';
     public string $legal_name = '';
     public string $tax_id = '';
+    public string $city = '';
+    public ?int $country_id = null;
+    public ?int $country_state_id = null;
 
     public string $name = '';
     public string $email = '';
     public string $password = '';
     public string $password_confirmation = '';
+
+    public function mount(): void
+    {
+        $this->country_id = Country::where('iso2', 'VE')->value('id');
+    }
+
+    public function updatedCountryId(): void
+    {
+        $this->country_state_id = null;
+    }
 
     /**
      * Crea la empresa, provisiona sus roles y crea el usuario principal con rol "empresa".
@@ -37,6 +52,13 @@ new #[Layout('layouts.guest')] class extends Component
                 'string',
                 'max:50',
                 Rule::unique('companies', 'tax_id')->whereNull('deleted_at'),
+            ],
+            'city' => ['nullable', 'string', 'max:120'],
+            'country_id' => ['nullable', 'integer', 'exists:countries,id'],
+            'country_state_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('country_states', 'id')->when($this->country_id, fn ($q) => $q->where('country_id', $this->country_id)),
             ],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
@@ -57,6 +79,9 @@ new #[Layout('layouts.guest')] class extends Component
                 'name' => $validated['company_name'],
                 'legal_name' => $validated['legal_name'] ?: null,
                 'tax_id' => $validated['tax_id'],
+                'city' => $validated['city'] ?: null,
+                'country_id' => $validated['country_id'] ?: null,
+                'country_state_id' => $validated['country_state_id'] ?: null,
                 'status' => 'active',
             ]);
 
@@ -92,6 +117,19 @@ new #[Layout('layouts.guest')] class extends Component
 
         $this->redirect(route('dashboard', absolute: false), navigate: true);
     }
+
+    public function with(): array
+    {
+        $countries = Country::where('is_active', true)->orderBy('name')->get();
+        $states = $this->country_id
+            ? CountryState::where('country_id', $this->country_id)->where('is_active', true)->orderBy('sort_order')->orderBy('name')->get()
+            : collect();
+
+        return [
+            'countries' => $countries,
+            'states' => $states,
+        ];
+    }
 }; ?>
 
 <div>
@@ -120,6 +158,35 @@ new #[Layout('layouts.guest')] class extends Component
                 <x-input-label for="tax_id" :value="__('Identificación fiscal (RIF / EIN)')" />
                 <x-text-input wire:model="tax_id" id="tax_id" class="block mt-1 w-full" type="text" name="tax_id" required />
                 <x-input-error :messages="$errors->get('tax_id')" class="mt-2" />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                    <x-input-label for="city" :value="__('Ciudad (opcional)')" />
+                    <x-text-input wire:model="city" id="city" class="block mt-1 w-full" type="text" name="city" />
+                    <x-input-error :messages="$errors->get('city')" class="mt-2" />
+                </div>
+                <div>
+                    <x-input-label for="country_state_id" :value="__('Estado (opcional)')" />
+                    <select wire:model="country_state_id" id="country_state_id" class="block mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" @disabled(! $country_id)>
+                        <option value="">Selecciona un estado</option>
+                        @foreach ($states as $stateOption)
+                            <option value="{{ $stateOption->id }}">{{ $stateOption->name }}</option>
+                        @endforeach
+                    </select>
+                    <x-input-error :messages="$errors->get('country_state_id')" class="mt-2" />
+                </div>
+            </div>
+
+            <div>
+                <x-input-label for="country_id" :value="__('País')" />
+                <select wire:model.live="country_id" id="country_id" class="block mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    <option value="">Selecciona un país</option>
+                    @foreach ($countries as $countryOption)
+                        <option value="{{ $countryOption->id }}">{{ $countryOption->name }}</option>
+                    @endforeach
+                </select>
+                <x-input-error :messages="$errors->get('country_id')" class="mt-2" />
             </div>
         </div>
 

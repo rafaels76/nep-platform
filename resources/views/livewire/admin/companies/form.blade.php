@@ -15,12 +15,49 @@
         </div>
 
         <div>
-<label class="block text-sm font-medium text-gray-700 mb-1">Identificación fiscal (RIF / EIN) <span class="text-red-500">*</span></label>            <input type="text" wire:model="tax_id" class="w-full rounded border-gray-300">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Identificación fiscal (RIF / EIN) <span class="text-red-500">*</span></label>
+            <input type="text" wire:model="tax_id" class="w-full rounded border-gray-300">
             @error('tax_id') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
         </div>
 
         <div>
-            <label class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Dirección <span class="text-gray-400 font-normal">(opcional)</span></label>
+            <input type="text" wire:model="address" class="w-full rounded border-gray-300" placeholder="Calle, avenida, edificio...">
+            @error('address') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Ciudad <span class="text-gray-400 font-normal">(opcional)</span></label>
+                <input type="text" wire:model="city" class="w-full rounded border-gray-300">
+                @error('city') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Estado <span class="text-gray-400 font-normal">(opcional)</span></label>
+                <select wire:model="country_state_id" class="w-full rounded border-gray-300" @disabled(! $country_id)>
+                    <option value="">Selecciona un estado</option>
+                    @foreach ($states as $stateOption)
+                        <option value="{{ $stateOption->id }}">{{ $stateOption->name }}</option>
+                    @endforeach
+                </select>
+                @error('country_state_id') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+            </div>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">País <span class="text-gray-400 font-normal">(opcional)</span></label>
+            <select wire:model.live="country_id" class="w-full rounded border-gray-300">
+                <option value="">Selecciona un país</option>
+                @foreach ($countries as $countryOption)
+                    <option value="{{ $countryOption->id }}">{{ $countryOption->name }}</option>
+                @endforeach
+            </select>
+            @error('country_id') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+            <p class="mt-1 text-xs text-gray-400">Por ahora solo está disponible Venezuela.</p>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Estatus</label>
             <select wire:model="status" class="w-full rounded border-gray-300">
                 @foreach (\App\Models\Company::STATUSES as $value => $label)
                     <option value="{{ $value }}">{{ $label }}</option>

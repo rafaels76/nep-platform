@@ -3,6 +3,8 @@
 namespace App\Livewire\Admin\Companies;
 
 use App\Models\Company;
+use App\Models\Country;
+use App\Models\CountryState;
 use App\Services\CompanyRoleProvisioner;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -18,16 +20,33 @@ class Form extends Component
     public string $legal_name = '';
     public string $tax_id = '';
     public string $status = 'active';
+    public string $address = '';
+    public string $city = '';
+    public ?int $country_id = null;
+    public ?int $country_state_id = null;
 
     public function mount(?Company $company = null): void
     {
+        $defaultCountryId = Country::where('iso2', 'VE')->value('id');
+
         if ($company?->exists) {
             $this->company = $company;
             $this->name = $company->name;
             $this->legal_name = $company->legal_name ?? '';
             $this->tax_id = $company->tax_id ?? '';
             $this->status = $company->status;
+            $this->address = $company->address ?? '';
+            $this->city = $company->city ?? '';
+            $this->country_id = $company->country_id ?: $defaultCountryId;
+            $this->country_state_id = $company->country_state_id;
+        } else {
+            $this->country_id = $defaultCountryId;
         }
+    }
+
+    public function updatedCountryId(): void
+    {
+        $this->country_state_id = null;
     }
 
     public function save(CompanyRoleProvisioner $provisioner)
@@ -44,9 +63,21 @@ class Form extends Component
                     ->whereNull('deleted_at'),
             ],
             'status' => ['required', Rule::in(array_keys(Company::STATUSES))],
+            'address' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:120'],
+            'country_id' => ['nullable', 'integer', 'exists:countries,id'],
+            'country_state_id' => [
+                'nullable',
+                'integer',
+                Rule::exists('country_states', 'id')->when($this->country_id, fn ($q) => $q->where('country_id', $this->country_id)),
+            ],
         ]);
 
         $data['legal_name'] = $data['legal_name'] ?: null;
+        $data['address'] = $data['address'] ?: null;
+        $data['city'] = $data['city'] ?: null;
+        $data['country_id'] = $data['country_id'] ?: null;
+        $data['country_state_id'] = $data['country_state_id'] ?: null;
 
         if ($this->company?->exists) {
             DB::transaction(function () use ($data, $provisioner) {
@@ -72,6 +103,14 @@ class Form extends Component
 
     public function render()
     {
-        return view('livewire.admin.companies.form');
+        $countries = Country::where('is_active', true)->orderBy('name')->get();
+        $states = $this->country_id
+            ? CountryState::where('country_id', $this->country_id)->where('is_active', true)->orderBy('sort_order')->orderBy('name')->get()
+            : collect();
+
+        return view('livewire.admin.companies.form', [
+            'countries' => $countries,
+            'states' => $states,
+        ]);
     }
 }
