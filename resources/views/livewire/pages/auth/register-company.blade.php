@@ -9,8 +9,10 @@ use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
 use Spatie\Permission\PermissionRegistrar;
@@ -28,6 +30,7 @@ new #[Layout('layouts.guest')] class extends Component
     public string $email = '';
     public string $password = '';
     public string $password_confirmation = '';
+    public string $website = ''; // Honeypot anti-spam
 
     public function mount(): void
     {
@@ -44,6 +47,15 @@ new #[Layout('layouts.guest')] class extends Component
      */
     public function register(): void
     {
+        $this->ensureIsNotRateLimited();
+
+        // Honeypot: los bots suelen completar campos ocultos.
+        if ($this->website !== '') {
+            $this->redirect(route('login', absolute: false), navigate: true);
+
+            return;
+        }
+
         $validated = $this->validate([
             'company_name' => ['required', 'string', 'max:255'],
             'legal_name' => ['nullable', 'string', 'max:255'],
@@ -95,7 +107,6 @@ new #[Layout('layouts.guest')] class extends Component
 
             $user->forceFill([
                 'type' => 'company_user',
-                'email_verified_at' => now(),
             ])->save();
 
             $registrar = app(PermissionRegistrar::class);
@@ -115,7 +126,27 @@ new #[Layout('layouts.guest')] class extends Component
 
         Auth::login($user);
 
-        $this->redirect(route('dashboard', absolute: false), navigate: true);
+        RateLimiter::hit($this->throttleKey(), 3600);
+
+        $this->redirect(route('verification.notice', absolute: false), navigate: true);
+    }
+
+    protected function ensureIsNotRateLimited(): void
+    {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 3)) {
+            return;
+        }
+
+        $seconds = RateLimiter::availableIn($this->throttleKey());
+
+        throw ValidationException::withMessages([
+            'email' => 'Demasiados intentos de registro. Intenta de nuevo en '.ceil($seconds / 60).' minuto(s).',
+        ]);
+    }
+
+    protected function throttleKey(): string
+    {
+        return 'register-company:'.request()->ip();
     }
 
     public function with(): array
@@ -135,10 +166,16 @@ new #[Layout('layouts.guest')] class extends Component
 <div>
     <h1 class="text-xl font-semibold text-gray-900">Registro de empresa</h1>
     <p class="mt-1 text-sm text-gray-500">
-        Crea tu empresa y el usuario principal para usar la plataforma NEP.
+        Crea tu empresa y el usuario principal para usar la plataforma NEP. Después del registro deberás verificar el correo electrónico.
     </p>
 
     <form wire:submit="register" class="mt-6 space-y-4">
+        <!-- Honeypot anti-spam (no completar) -->
+        <div class="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true" tabindex="-1">
+            <label for="website">Sitio web</label>
+            <input wire:model="website" id="website" type="text" name="website" autocomplete="off" tabindex="-1" />
+        </div>
+
         <div class="rounded border border-gray-200 bg-gray-50 p-4 space-y-4">
             <p class="text-sm font-medium text-gray-700">Datos de la empresa</p>
 
@@ -223,6 +260,10 @@ new #[Layout('layouts.guest')] class extends Component
                 <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
             </div>
         </div>
+
+        <p class="text-xs text-gray-500">
+            Al registrarte recibirás un correo para confirmar tu dirección. Esto nos ayuda a evitar registros no válidos.
+        </p>
 
         <div class="flex items-center justify-between pt-2">
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"

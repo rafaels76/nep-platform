@@ -4,7 +4,9 @@ use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rules;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Volt\Component;
 
@@ -14,6 +16,7 @@ new #[Layout('layouts.guest')] class extends Component
     public string $email = '';
     public string $password = '';
     public string $password_confirmation = '';
+    public string $website = ''; // Honeypot anti-spam
 
     /**
      * Crea una cuenta de freelancer. No asigna empresa ni rol: el administrador
@@ -21,6 +24,15 @@ new #[Layout('layouts.guest')] class extends Component
      */
     public function register(): void
     {
+        $this->ensureIsNotRateLimited();
+
+        // Honeypot: los bots suelen completar campos ocultos.
+        if ($this->website !== '') {
+            $this->redirect(route('login', absolute: false), navigate: true);
+
+            return;
+        }
+
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
@@ -40,25 +52,51 @@ new #[Layout('layouts.guest')] class extends Component
         // El tipo no es asignable en masa en el modelo, se fija explícitamente.
         $user->forceFill([
             'type' => 'specialist',
-            'email_verified_at' => now(),
         ])->save();
 
         event(new Registered($user));
 
         Auth::login($user);
 
-        $this->redirect(route('dashboard', absolute: false), navigate: true);
+        RateLimiter::hit($this->throttleKey(), 3600);
+
+        $this->redirect(route('verification.notice', absolute: false), navigate: true);
+    }
+
+    protected function ensureIsNotRateLimited(): void
+    {
+        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 3)) {
+            return;
+        }
+
+        $seconds = RateLimiter::availableIn($this->throttleKey());
+
+        throw ValidationException::withMessages([
+            'email' => 'Demasiados intentos de registro. Intenta de nuevo en '.ceil($seconds / 60).' minuto(s).',
+        ]);
+    }
+
+    protected function throttleKey(): string
+    {
+        return 'register-freelancer:'.request()->ip();
     }
 }; ?>
 
 <div>
     <h1 class="text-xl font-semibold text-gray-900">Registro de freelancer</h1>
     <p class="mt-1 text-sm text-gray-500">
-        Crea tu cuenta para vincularte al ecosistema NEP. Un administrador te asignará
-        las empresas y los roles con los que trabajarás.
+        Crea tu cuenta para vincularte al ecosistema NEP. Después de registrarte deberás
+        verificar tu correo electrónico. Un administrador te asignará las empresas y los roles
+        con los que trabajarás.
     </p>
 
     <form wire:submit="register" class="mt-6">
+        <!-- Honeypot anti-spam (no completar) -->
+        <div class="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true" tabindex="-1">
+            <label for="website">Sitio web</label>
+            <input wire:model="website" id="website" type="text" name="website" autocomplete="off" tabindex="-1" />
+        </div>
+
         <!-- Nombre -->
         <div>
             <x-input-label for="name" :value="__('Nombre completo')" />
@@ -92,6 +130,10 @@ new #[Layout('layouts.guest')] class extends Component
                           required autocomplete="new-password" />
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
+
+        <p class="mt-4 text-xs text-gray-500">
+            Al registrarte recibirás un correo para confirmar tu dirección. Esto nos ayuda a evitar registros no válidos.
+        </p>
 
         <div class="flex items-center justify-between mt-6">
             <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"

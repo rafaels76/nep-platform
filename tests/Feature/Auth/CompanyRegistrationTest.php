@@ -5,7 +5,9 @@ namespace Tests\Feature\Auth;
 use App\Models\Company;
 use App\Models\User;
 use App\Services\CompanyRoleProvisioner;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
 use Spatie\Permission\PermissionRegistrar;
@@ -38,6 +40,8 @@ class CompanyRegistrationTest extends TestCase
 
     public function test_company_and_owner_account_are_created_and_linked(): void
     {
+        Event::fake([Registered::class]);
+
         Volt::test('pages.auth.register-company')
             ->set('company_name', 'Acme Industrial')
             ->set('legal_name', 'Acme Industrial, C.A.')
@@ -48,7 +52,7 @@ class CompanyRegistrationTest extends TestCase
             ->set('password_confirmation', 'password123')
             ->call('register')
             ->assertHasNoErrors()
-            ->assertRedirect(route('dashboard', absolute: false));
+            ->assertRedirect(route('verification.notice', absolute: false));
 
         $this->assertAuthenticated();
 
@@ -61,7 +65,7 @@ class CompanyRegistrationTest extends TestCase
 
         $this->assertSame('company_user', $user->type);
         $this->assertSame('active', $user->status);
-        $this->assertNotNull($user->email_verified_at);
+        $this->assertNull($user->email_verified_at);
 
         $this->assertDatabaseHas('company_user', [
             'user_id' => $user->id,
@@ -76,6 +80,8 @@ class CompanyRegistrationTest extends TestCase
         $registrar->setPermissionsTeamId($company->id);
         $this->assertTrue($user->hasRole('empresa'));
         $registrar->setPermissionsTeamId($original);
+
+        Event::assertDispatched(Registered::class);
     }
 
     public function test_company_roles_are_provisioned_like_the_internal_form(): void
@@ -143,5 +149,26 @@ class CompanyRegistrationTest extends TestCase
 
         $this->assertDatabaseMissing('companies', ['tax_id' => 'J-77777777-7']);
         $this->assertDatabaseCount('users', 1);
+    }
+
+    public function test_company_registration_honeypot_blocks_bot_submissions(): void
+    {
+        Event::fake([Registered::class]);
+
+        Volt::test('pages.auth.register-company')
+            ->set('company_name', 'Bot Corp')
+            ->set('tax_id', 'J-11111111-1')
+            ->set('name', 'Bot')
+            ->set('email', 'botcorp@example.test')
+            ->set('password', 'password123')
+            ->set('password_confirmation', 'password123')
+            ->set('website', 'https://spam.test')
+            ->call('register')
+            ->assertRedirect(route('login', absolute: false));
+
+        $this->assertGuest();
+        $this->assertDatabaseCount('companies', 0);
+        $this->assertDatabaseCount('users', 0);
+        Event::assertNotDispatched(Registered::class);
     }
 }
