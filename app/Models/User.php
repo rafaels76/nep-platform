@@ -33,6 +33,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return [
             'email_verified_at' => 'datetime',
+            'cv_uploaded_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
@@ -97,6 +98,21 @@ class User extends Authenticatable implements MustVerifyEmail
     public function isDisabled(): bool
     {
         return $this->status === 'disabled';
+    }
+
+    public function isSpecialist(): bool
+    {
+        return $this->type === 'specialist';
+    }
+
+    public function hasCv(): bool
+    {
+        return filled($this->cv_path) && filled($this->cv_original_name);
+    }
+
+    public function cvUrl(): ?string
+    {
+        return $this->isSpecialist() && $this->hasCv() ? route('profile.cv') : null;
     }
 
     public function serviceRequests(): \Illuminate\Database\Eloquent\Relations\HasMany

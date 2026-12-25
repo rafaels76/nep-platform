@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActiveCompanyController;
+use App\Http\Controllers\ProfileCvController;
 use App\Http\Controllers\ServiceRequestAttachmentController;
 use App\Livewire\Admin\Catalog\Index as AdminCatalogIndex;
 use App\Livewire\Admin\Catalog\NormIndex as AdminCatalogNormIndex;
@@ -35,6 +36,10 @@ Route::get('dashboard', Dashboard::class)
 Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');
+
+Route::get('profile/cv', ProfileCvController::class)
+    ->middleware(['auth'])
+    ->name('profile.cv');
 
 Route::middleware(['auth', 'verified', 'admin'])
     ->prefix('admin')
