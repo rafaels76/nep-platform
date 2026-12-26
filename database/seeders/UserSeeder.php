@@ -31,6 +31,30 @@ class UserSeeder extends Seeder
         $admin->unsetRelation('roles')->unsetRelation('permissions');
         $admin->assignRole('admin');
 
+        // Administradores por defecto
+        $defaultAdmins = [
+            ['name' => 'Fernando Petit', 'email' => 'fernandopetitster@gmail.com'],
+            ['name' => 'Rafael Sanchez', 'email' => 'rafaels76@gmail.com'],
+            ['name' => 'Jonathan Dudamel', 'email' => 'jonathandudamel@gmail.com'],
+        ];
+
+        foreach ($defaultAdmins as $defaultAdmin) {
+            $user = User::firstOrCreate(
+                ['email' => $defaultAdmin['email']],
+                [
+                    'name' => $defaultAdmin['name'],
+                    'password' => Hash::make('password123'),
+                    'type' => 'ecosystem_admin',
+                    'email_verified_at' => now(),
+                ]
+            );
+
+            $user->companies()->syncWithoutDetaching([$company->id => ['role' => 'owner']]);
+            $registrar->setPermissionsTeamId(0);
+            $user->unsetRelation('roles')->unsetRelation('permissions');
+            $user->assignRole('admin');
+        }
+
         // Usuario de la empresa de prueba
         $empresaUser = User::firstOrCreate(
             ['email' => 'empresa@nep.test'],
