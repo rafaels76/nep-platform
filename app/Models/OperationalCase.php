@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\LogOptions;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class OperationalCase extends Model
 {
@@ -51,6 +52,11 @@ class OperationalCase extends Model
     public function assignee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'assigned_to');
+    }
+
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(CaseAttachment::class, 'case_id')->orderBy('created_at');
     }
 
     public function getActivitylogOptions(): LogOptions

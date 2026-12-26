@@ -88,6 +88,76 @@
     @endcan
 
     <div class="mt-10">
+        <h2 class="text-lg font-semibold">Archivos adjuntos</h2>
+        <p class="mt-1 text-xs text-gray-500">
+            Entregables y documentos del caso. Hasta 5 archivos por carga, 10 MB cada uno.
+            Formatos: PDF, Word, Excel, imágenes o ZIP.
+        </p>
+
+        @if ($case->status->value === 'cerrado')
+            <p class="mt-3 rounded border border-gray-200 bg-gray-50 px-4 py-2 text-xs text-gray-500">
+                Este caso está cerrado. Ya no se pueden agregar ni eliminar archivos.
+            </p>
+        @elseif ($canUploadAttachments)
+            <form wire:submit="uploadAttachments" class="mt-4 rounded border border-gray-200 bg-white p-4 space-y-3">
+                <label class="block text-sm font-medium text-gray-700">Adjuntar archivos</label>
+                <input type="file" wire:model="attachments" multiple class="block w-full text-sm text-gray-600">
+                <div wire:loading wire:target="attachments" class="text-xs text-indigo-600">Cargando archivos...</div>
+
+                @error('attachments') <span class="block text-xs text-red-500">{{ $message }}</span> @enderror
+                @error('attachments.*') <span class="block text-xs text-red-500">{{ $message }}</span> @enderror
+
+                @if (count($attachments) > 0)
+                    <ul class="space-y-1 text-sm text-gray-600">
+                        @foreach ($attachments as $file)
+                            <li wire:key="case-attachment-{{ $loop->index }}">• {{ $file->getClientOriginalName() }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+
+                <div class="flex justify-end">
+                    <button type="submit"
+                            wire:loading.attr="disabled"
+                            class="px-4 py-2 text-sm bg-indigo-600 text-white rounded hover:bg-indigo-700 disabled:opacity-50">
+                        Adjuntar archivos
+                    </button>
+                </div>
+            </form>
+        @endif
+
+        <ul class="mt-4 divide-y divide-gray-100 rounded border border-gray-200 bg-white">
+            @forelse ($case->attachments as $attachment)
+                <li class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <div class="min-w-0">
+                        <a href="{{ route('casos.adjuntos', ['case' => $case, 'attachment' => $attachment]) }}"
+                           class="text-indigo-600 hover:underline">
+                            {{ $attachment->original_name }}
+                        </a>
+                        <span class="text-xs text-gray-400">({{ $attachment->humanSize() }})</span>
+                        <div class="text-xs text-gray-400">
+                            Subido por {{ $attachment->uploader?->name ?? 'Sistema' }} ·
+                            {{ $attachment->created_at->timezone('America/Caracas')->format('d/m/Y H:i') }}
+                        </div>
+                    </div>
+
+                    @if ($case->status->value !== 'cerrado' && in_array($attachment->id, $deletableAttachmentIds, true))
+                        <button type="button"
+                                wire:click="removeAttachment('{{ $attachment->id }}')"
+                                wire:confirm="¿Eliminar este archivo del caso?"
+                                class="text-xs text-red-600 hover:text-red-800 hover:underline">
+                            Eliminar
+                        </button>
+                    @endif
+                </li>
+            @empty
+                <li class="px-4 py-6 text-center text-sm text-gray-400">
+                    Aún no hay archivos adjuntos en este caso.
+                </li>
+            @endforelse
+        </ul>
+    </div>
+
+    <div class="mt-10">
         <h2 class="text-lg font-semibold mb-4">Historial</h2>
 
         @forelse ($timeline as $entry)

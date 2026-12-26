@@ -25,7 +25,7 @@ Antes de usar el sistema, conviene conocer estos términos:
 - **Solicitud**: requerimiento que envía la empresa desde el catálogo. Enviar una solicitud no crea un contrato automáticamente; primero NEP la revisa.
 - **Caso**: seguimiento interno del trabajo. Un caso puede nacer de una solicitud o crearse directamente.
 - **Estado**: indica en qué momento va una solicitud o un caso.
-- **Adjunto**: archivo que se sube junto con una solicitud (por ejemplo, un documento PDF o una imagen).
+- **Adjunto**: archivo que se sube junto con una solicitud o con un caso (por ejemplo, un documento PDF, un informe o una imagen).
 - **Administrador**: usuario con acceso a funciones de administración (usuarios, empresas, solicitudes administrativas y catálogo administrativo).
 
 ### Términos comunes de calidad, ambiente y SST (ISO)
@@ -362,10 +362,11 @@ En el menú **Casos** puede ver el trabajo en seguimiento.
 - Filtrar por estado.
 - Filtrar por asignado (según permisos/rol).
 - Ver casos cerrados recientes (filtro de 30 días cuando aplica).
-- Abrir un caso para ver su detalle e historial.
+- Abrir un caso para ver su detalle, archivos adjuntos e historial.
 - Crear un caso manualmente (si tiene permiso).
 - Asignar un caso a un especialista (si tiene permiso).
 - Cambiar el estado del caso (si tiene permiso).
+- Adjuntar y descargar documentos del caso (si tiene permiso).
 
 ### Estados de un caso
 
@@ -377,6 +378,31 @@ En el menú **Casos** puede ver el trabajo en seguimiento.
 ### Nota sobre permisos
 
 Algunos usuarios pueden crear casos, asignarlos o cambiar estados, según los permisos que tenga su cuenta. Si no ve un botón, es normal: su usuario puede tener acceso solo de consulta.
+
+### 10.1. Adjuntar documentos durante el caso (entregables)
+
+Dentro de la ficha del caso puede subir archivos relacionados con el trabajo: diagnósticos, matrices, procedimientos, informes u otros entregables generados por el freelancer o por el equipo de la empresa.
+
+#### En qué momento se hace
+
+- Se puede adjuntar mientras el caso esté abierto (**Nuevo**, **En análisis** o **En ejecución**).
+- Lo habitual es subir los entregables durante **En ejecución**, antes de mover el caso a **Cerrado**.
+- Una vez cerrado el caso, ya no se pueden agregar ni eliminar archivos, para conservar la huella.
+
+#### Paso a paso
+
+1. Abra el caso desde **Casos**.
+2. En la sección **Archivos adjuntos**, haga clic en **Elegir archivo** (o arrastre los archivos).
+3. Seleccione uno o varios archivos y haga clic en **Adjuntar archivos**.
+4. Verifique que aparezcan en la lista con su nombre, tamaño, quién los subió y la fecha.
+
+#### Reglas
+
+- Hasta 5 archivos por carga; 10 MB por archivo.
+- Formatos permitidos: PDF, Word, Excel, imágenes (JPG, PNG, WEBP) o ZIP.
+- Cada archivo se puede descargar haciendo clic en su nombre.
+- Quien subió el archivo (o un administrador) puede eliminarlo mientras el caso siga abierto.
+- Cada subida o eliminación queda registrada en el **Historial** del caso con el nombre del usuario y la fecha.
 
 ## 11. Administración (solo administradores)
 
@@ -434,6 +460,7 @@ Use esta sección para mantener su información correcta y cambiar su contraseñ
 - Escriba solicitudes claras y concretas.
 - Indique si la necesidad es urgente o tiene una fecha importante.
 - Adjunte documentos útiles, pero no archivos innecesarios.
+- Suba los entregables al caso antes de cerrarlo, para dejar evidencia dentro del sistema.
 - Revise que la **empresa activa** sea la correcta antes de enviar.
 - No comparta su contraseña.
 - Cierre sesión si usa un computador compartido.
@@ -456,6 +483,12 @@ Use esta sección para mantener su información correcta y cambiar su contraseñ
 - Revise que pese 10 MB o menos.
 - Revise que el formato sea permitido.
 - Revise que no esté subiendo más de 5 archivos.
+
+### No puedo subir archivos a un caso
+
+- Revise que el caso no esté **Cerrado** (ya cerrado no admite cambios).
+- Revise que su usuario tenga permiso para gestionar casos.
+- Revise el tamaño, la cantidad y el formato de los archivos.
 
 ### No sé qué servicio elegir
 

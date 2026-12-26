@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ActiveCompanyController;
 use App\Http\Controllers\Admin\UserCvController;
+use App\Http\Controllers\CaseAttachmentController;
 use App\Http\Controllers\ProfileCvController;
 use App\Http\Controllers\ServiceRequestAttachmentController;
 use App\Livewire\Admin\Catalog\Index as AdminCatalogIndex;
@@ -76,6 +77,10 @@ Route::post('/empresa-activa', ActiveCompanyController::class)
 Route::get('/casos/{caseId}', CasesShow::class)
     ->middleware(['auth', 'verified'])
     ->name('casos.show');
+
+Route::get('/casos/{case}/adjuntos/{attachment}', CaseAttachmentController::class)
+    ->middleware(['auth', 'verified', 'can:casos.ver'])
+    ->name('casos.adjuntos');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/catalogo', CatalogIndex::class)

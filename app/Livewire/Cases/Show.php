@@ -3,18 +3,27 @@
 namespace App\Livewire\Cases;
 
 use App\Enums\CaseStatus;
+use App\Models\CaseAttachment;
 use App\Models\OperationalCase;
 use App\Models\User;
 use App\Orchestration\OrchestrationEngine;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 use Spatie\Activitylog\Models\Activity;
 
 #[Layout('layouts.app')]
 class Show extends Component
 {
+    use WithFileUploads;
+
     public string $caseId;
+
+    /** @var array<int, mixed> */
+    public array $attachments = [];
 
     public function mount(string $caseId): void
     {
@@ -46,13 +55,99 @@ class Show extends Component
         session()->flash('status', 'Estado actualizado correctamente.');
     }
 
+    public function uploadAttachments(): void
+    {
+        $case = $this->findCase();
+
+        abort_unless($this->canUploadAttachments($case), 403);
+
+        $this->resetValidation();
+        $this->validate();
+
+        foreach ($this->attachments as $file) {
+            /** @var UploadedFile $file */
+            $path = $file->store('case-attachments/'.$case->id, 'local');
+
+            $case->attachments()->create([
+                'uploaded_by' => auth()->id(),
+                'original_name' => $file->getClientOriginalName(),
+                'path' => $path,
+                'mime_type' => $file->getClientMimeType() ?: $file->getMimeType(),
+                'size' => $file->getSize() ?: 0,
+            ]);
+
+            activity('case_attachments')
+                ->performedOn($case)
+                ->causedBy(auth()->user())
+                ->event('attachment_uploaded')
+                ->withProperties(['file' => $file->getClientOriginalName()])
+                ->log('Archivo adjuntado al caso');
+        }
+
+        $this->reset('attachments');
+
+        session()->flash('status', 'Archivo(s) adjuntado(s) correctamente.');
+    }
+
+    public function removeAttachment(string $attachmentId): void
+    {
+        $case = $this->findCase();
+
+        abort_unless($this->canUploadAttachments($case), 403);
+
+        $attachment = $case->attachments()->findOrFail($attachmentId);
+
+        abort_unless($this->canDeleteAttachment($attachment), 403);
+
+        Storage::disk('local')->delete($attachment->path);
+        $attachment->delete();
+
+        activity('case_attachments')
+            ->performedOn($case)
+            ->causedBy(auth()->user())
+            ->event('attachment_deleted')
+            ->withProperties(['file' => $attachment->original_name])
+            ->log('Archivo eliminado del caso');
+
+        session()->flash('status', 'Archivo eliminado correctamente.');
+    }
+
+    protected function rules(): array
+    {
+        return [
+            'attachments' => ['array', 'max:5'],
+            'attachments.*' => ['file', 'max:10240', 'mimes:pdf,doc,docx,xls,xlsx,jpg,jpeg,png,webp,zip'],
+        ];
+    }
+
+    protected function messages(): array
+    {
+        return [
+            'attachments.max' => 'Puedes adjuntar como máximo 5 archivos por carga.',
+            'attachments.*.max' => 'Cada archivo debe pesar como máximo 10 MB.',
+            'attachments.*.mimes' => 'Formato no permitido. Usa PDF, Word, Excel, imágenes o ZIP.',
+        ];
+    }
+
+    protected function canUploadAttachments(OperationalCase $case): bool
+    {
+        return $case->status !== CaseStatus::Cerrado
+            && auth()->user()->can('casos.gestionar');
+    }
+
+    protected function canDeleteAttachment(CaseAttachment $attachment): bool
+    {
+        return auth()->user()->isAdmin()
+            || $attachment->uploaded_by === auth()->id();
+    }
+
     protected function findCase(): OperationalCase
     {
         $company = auth()->user()->activeCompany();
 
         abort_unless($company, 404);
 
-        return OperationalCase::with(['company', 'creator', 'assignee'])
+        return OperationalCase::with(['company', 'creator', 'assignee', 'attachments.uploader'])
             ->where('company_id', $company->id)
             ->when(
                 auth()->user()->type === 'specialist',
@@ -103,12 +198,24 @@ class Show extends Component
                 'who' => $activity->causer?->name ?? 'Sistema',
             ];
 
+            if ($activity->log_name === 'case_attachments') {
+                $entries->push($base + [
+                    'title' => $activity->event === 'attachment_deleted'
+                        ? 'Archivo eliminado'
+                        : 'Archivo adjuntado',
+                    'detail' => data_get($props, 'file'),
+                ]);
+
+                continue;
+            }
+
             if ($activity->log_name === 'orchestration') {
                 $entries->push($base + [
                     'title' => 'Caso creado',
                     'detail' => 'Canal: '.($props['channel'] ?? 'web')
                         .' · Decisión del Motor: '.str_replace('_', ' ', $props['decision'] ?? 'sin dato'),
                 ]);
+
                 continue;
             }
 
@@ -116,6 +223,7 @@ class Show extends Component
                 if (! $hasOrchestration) {
                     $entries->push($base + ['title' => 'Caso creado', 'detail' => null]);
                 }
+
                 continue;
             }
 
@@ -125,6 +233,7 @@ class Show extends Component
                 foreach ($props['attributes'] ?? [] as $field => $value) {
                     $entries->push($base + $this->describeChange($field, $old[$field] ?? null, $value, $names));
                 }
+
                 continue;
             }
 
@@ -177,6 +286,11 @@ class Show extends Component
             'timeline' => $this->timeline($case),
             'specialists' => $specialists,
             'canAssign' => $this->canAssign(),
+            'canUploadAttachments' => $this->canUploadAttachments($case),
+            'deletableAttachmentIds' => $case->attachments
+                ->filter(fn (CaseAttachment $attachment) => $this->canDeleteAttachment($attachment))
+                ->pluck('id')
+                ->all(),
         ]);
     }
 }
