@@ -22,11 +22,28 @@ Antes de usar el sistema, conviene conocer estos términos:
 - **Empresa activa**: es la empresa con la que estás trabajando en ese momento. Lo que ves y registras se asocia a esa empresa.
 - **Catálogo**: lista de servicios que NEP ofrece, organizada por familias y módulos.
 - **Módulo**: parte de una familia de servicios. Actualmente están disponibles los módulos **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental**, **01-03 Seguridad y Salud en el Trabajo** y **01-04 Sistemas Integrados de Gestión**.
-- **Solicitud**: requerimiento que envía la empresa desde el catálogo. Enviar una solicitud no crea un contrato automáticamente; primero NEP la revisa.
-- **Caso**: seguimiento interno del trabajo. Un caso puede nacer de una solicitud o crearse directamente.
+- **Servicio**: apoyo concreto del catálogo que NEP ofrece (por ejemplo, «Diagnóstico ISO 9001», «Diseño e implementación SGA» o «Auditoría SST»). Es una opción que se puede seleccionar al describir una necesidad; por sí solo no inicia ningún trabajo.
+- **Solicitud**: pedido o requerimiento que envía la empresa desde el catálogo. Es la forma de registrar «necesitamos apoyo con esto». Enviar una solicitud no crea un contrato ni asigna a nadie: primero NEP la revisa. Puede incluir uno o varios servicios seleccionados, texto libre, filtros y archivos de apoyo.
+- **Caso**: seguimiento del trabajo ya en marcha. Un caso puede nacer de una solicitud (cuando NEP la convierte) o crearse directamente. Tiene estado, responsable asignado, historial y archivos adjuntos (entregables).
 - **Estado**: indica en qué momento va una solicitud o un caso.
 - **Adjunto**: archivo que se sube junto con una solicitud o con un caso (por ejemplo, un documento PDF, un informe o una imagen).
 - **Administrador**: usuario con acceso a funciones de administración (usuarios, empresas, solicitudes administrativas y catálogo administrativo).
+- **Tipo de usuario**: se define al crear la cuenta (**Empresa**, **Freelancer** o **Administrador**) y determina qué casos puede ver y si puede asignar trabajo.
+- **Rol por empresa**: permisos que el administrador asigna a un usuario **dentro de una empresa específica** (`empresa`, `freelancer` o `freelancer-senior`). Se explica en detalle en la sección 5.1.
+
+### Diferencia entre solicitud, caso y servicio
+
+Estas tres palabras se usan seguido, pero significan cosas distintas:
+
+| Concepto | Qué es | Quién lo crea | Dónde se sigue | Ejemplo |
+| --- | --- | --- | --- | --- |
+| **Servicio** | Una opción concreta del catálogo; describe un tipo de apoyo que NEP ofrece | NEP (configuración del catálogo) | Catálogo | «Diagnóstico de aspectos e impactos ambientales» |
+| **Solicitud** | El pedido de la empresa cuando necesita apoyo; puede mencionar uno o varios servicios | Usuario de la empresa | **Solicitudes** | «Queremos revisar ISO 9001 y ordenar los documentos» |
+| **Caso** | El seguimiento del trabajo que se va a ejecutar, con estado, responsable e historial | NEP al convertir una solicitud, o usuario con permiso directamente | **Casos** | «Diagnóstico ISO 9001 Empresa Alfa», asignado a un freelancer |
+
+En secuencia: usted elige o describe lo que necesita y **envía una solicitud** (los **servicios** son ayudas para precisar ese pedido); NEP la revisa y, si procede, la **convierte en caso**; a partir de ahí el trabajo se sigue y se documenta en **Casos**.
+
+> Navegar el catálogo o marcar servicios **no crea** ni solicitud ni caso. Solo se registra algo cuando se pulsa **Enviar requerimiento**.
 
 ### Términos comunes de calidad, ambiente y SST (ISO)
 
@@ -122,6 +139,61 @@ En la parte superior puede aparecer el selector de **empresa activa**.
 
 - Si trabaja con más de una empresa, elija la correcta antes de crear una solicitud o revisar casos.
 - Si solo tiene una empresa, el sistema la muestra como referencia.
+- Un mismo usuario puede estar vinculado a varias empresas y tener un rol distinto en cada una.
+
+### 5.1. Tipos de usuario y roles por empresa
+
+Para entender por qué dos personas ven cosas distintas en la plataforma, hay que separar **dos conceptos que no son lo mismo**:
+
+1. **Tipo de usuario** (se elige al crear la cuenta; no cambia cuando se asigna un rol):
+   - **Empresa** (`company_user`): coordina el trabajo de la empresa.
+   - **Freelancer** (`specialist`): ejecuta los casos que se le asignan.
+   - **Administrador** (`ecosystem_admin`): gestiona toda la plataforma.
+2. **Rol por empresa** (lo asigna el administrador en **Administración > Usuarios > Asignar rol**, eligiendo primero la empresa y luego el rol):
+   - `empresa`
+   - `freelancer`
+   - `freelancer-senior`
+
+**Regla clave:** el **Tipo** controla la *visibilidad de los casos* y la *capacidad de asignar*; el **Rol** controla los *permisos* (crear casos, enviar solicitudes, ver solicitudes, etc.). El rol se define **por empresa**, así que una persona puede ser `freelancer` en una empresa y `freelancer-senior` o `empresa` en otra.
+
+#### Permisos de cada rol dentro de una empresa
+
+| Acción | `freelancer` | `freelancer-senior` | `empresa` |
+| --- | :---: | :---: | :---: |
+| Ver el panel de inicio y el catálogo | Sí | Sí | Sí |
+| Ver casos y cambiar su estado | Sí | Sí | Sí |
+| Subir y descargar adjuntos del caso (y eliminar los propios) | Sí | Sí | Sí |
+| Crear un caso manualmente | No | No | Sí |
+| Enviar solicitudes desde el catálogo | No | No | Sí |
+| Ver solicitudes de la empresa y sus adjuntos | No | No | Sí |
+| Ver datos de la empresa | Sí | Sí | Sí |
+| Consultar especialistas (`especialistas.ver`) | No | Sí | Sí |
+
+#### Diferencia entre `freelancer` y `freelancer-senior`
+
+En el trabajo diario **son equivalentes**: ambos pueden ver y gestionar sus casos asignados, moverlos de estado y subir entregables. La única diferencia es que `freelancer-senior` tiene el permiso adicional `especialistas.ver` (consultar el listado de especialistas), que **todavía no está conectado a ninguna pantalla**. Por ahora, elegir uno u otro no cambia lo que el freelancer ve o hace.
+
+#### Diferencia entre `freelancer` y `empresa` para un mismo freelancer
+
+Si un usuario **Tipo Freelancer** recibe el rol `empresa` en una empresa, queda con un perfil mixto:
+
+- **Gana** los permisos del rol: puede crear casos manualmente, enviar requerimientos desde el catálogo, consultar las solicitudes de esa empresa y sus adjuntos.
+- **Sigue limitado por su Tipo Freelancer**:
+  - Solo ve **los casos asignados a él**, no todos los de la empresa.
+  - **No puede asignar** casos a otros freelancers.
+  - Su panel sigue mostrando **Mis casos abiertos** (los más antiguos primero), sin contador de *Sin asignar* ni indicadores de carga por especialista, y no puede usar el filtro **Asignado**.
+
+En cambio, un usuario **Tipo Empresa + rol `empresa`** ve **todos los casos de la empresa**, puede **asignarlos** a freelancers activos y vinculados, crear casos y enviar solicitudes.
+
+#### Configuración recomendada
+
+| Para qué | Tipo de usuario | Rol por empresa |
+| --- | --- | --- |
+| Coordinar, asignar casos y enviar solicitudes | **Empresa** | `empresa` |
+| Ejecutar los casos asignados y entregar archivos | **Freelancer** | `freelancer` (o `freelancer-senior`) |
+| Administrar usuarios, empresas, solicitudes y catálogo | **Administrador** | No requiere rol por empresa |
+
+> Asignar el rol `empresa` a un freelancer solo para que pueda enviar solicitudes funciona, pero **no lo convierte en coordinador**: seguirá viendo únicamente sus propios casos y no podrá distribuir trabajo.
 
 ## 6. Catálogo de servicios
 
@@ -323,9 +395,21 @@ En el menú **Solicitudes** puede ver los requerimientos enviados.
 
 - **Recibido**: NEP ya recibió la solicitud.
 - **En revisión**: NEP la está revisando.
-- **Clasificado**: NEP ya la organizó o definió mejor.
+- **Clasificado**: NEP la revisó y la dejó organizada e identificada para decidir el siguiente paso; todavía no es un caso.
 - **Convertido en caso**: la solicitud pasó a seguimiento como caso.
-- **Descartado**: no se continuará con esa solicitud.
+- **Descartado**: no se continuará con esa solicitud (con motivo registrado).
+
+### Qué significa que una solicitud se marque como «Clasificada»
+
+Que una solicitud aparezca como **Clasificada** significa que un administrador de NEP la **revisó y la reconoció como una solicitud válida y entendible**, dejando registro de quién la revisó y cuándo. Es un paso de organización interna, **no un trabajo iniciado**:
+
+- **No crea un caso todavía** ni asigna a un freelancer.
+- **No cambia lo que usted envió**: se conservan el texto, los servicios seleccionados, los filtros y los archivos adjuntos de la solicitud.
+- El objetivo es que NEP tenga claro de qué se trata y pueda definir el siguiente paso: normalmente **convertirla en caso** (donde se ajustan el título y la descripción del trabajo) o, si no procede, **descartarla** con motivo.
+- El seguimiento sigue en **Solicitudes**. Solo cuando el estado cambia a **Convertido en caso** aparece el trabajo en **Casos**, con responsable, estado de ejecución e historial.
+- Una vez **Clasificada**, la solicitud ya no vuelve a **Recibido** ni a **En revisión**: desde ese estado solo puede pasar a **Convertido en caso** o **Descartado**.
+
+En palabras sencillas: **Clasificada = «NEP ya la leyó, la entendió y la tiene lista para pasar a caso»**. Si ve ese estado y aún no aparece en **Casos**, significa que la conversión al caso todavía no se ha hecho.
 
 ## 9. Gestión administrativa de solicitudes (administradores)
 
@@ -377,7 +461,7 @@ En el menú **Casos** puede ver el trabajo en seguimiento.
 
 ### Nota sobre permisos
 
-Algunos usuarios pueden crear casos, asignarlos o cambiar estados, según los permisos que tenga su cuenta. Si no ve un botón, es normal: su usuario puede tener acceso solo de consulta.
+Algunos usuarios pueden crear casos, asignarlos o cambiar estados, según el **tipo de usuario** y el **rol por empresa**. Si no ve un botón, es normal: su usuario puede tener acceso solo de consulta o estar limitado por su tipo. Consulte la tabla de la **sección 5.1** para saber qué puede hacer cada perfil.
 
 ### 10.1. Adjuntar documentos durante el caso (entregables)
 
@@ -438,6 +522,10 @@ Tipos de usuario:
 - **Empresa** (`company_user`)
 - **Freelancer** (`specialist`)
 - **Administrador** (`ecosystem_admin`)
+
+Roles disponibles al asignar acceso por empresa: `empresa`, `freelancer` y `freelancer-senior`. Un usuario puede tener acceso a varias empresas con un rol distinto en cada una; para retirar el acceso a una empresa, use la **X** junto a la etiqueta de esa empresa.
+
+Para conocer la diferencia exacta entre tipos y roles, y la tabla de permisos, vea la **sección 5.1**.
 
 ### 11.3. Catálogo administrativo
 
