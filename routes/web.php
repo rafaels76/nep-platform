@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActiveCompanyController;
+use App\Http\Controllers\Admin\UserCvController;
 use App\Http\Controllers\ProfileCvController;
 use App\Http\Controllers\ServiceRequestAttachmentController;
 use App\Livewire\Admin\Catalog\Index as AdminCatalogIndex;
@@ -48,6 +49,7 @@ Route::middleware(['auth', 'verified', 'admin'])
         Route::get('/usuarios', AdminUsersIndex::class)->name('usuarios.index');
         Route::get('/usuarios/crear', AdminUsersCreate::class)->name('usuarios.create');
         Route::get('/usuarios/{user}/editar', AdminUsersEdit::class)->name('usuarios.edit');
+        Route::get('/usuarios/{user}/cv', UserCvController::class)->name('usuarios.cv');
         Route::get('/empresas', AdminCompaniesIndex::class)->name('empresas.index');
         Route::get('/empresas/crear', AdminCompaniesForm::class)->name('empresas.create');
         Route::get('/empresas/{company}/editar', AdminCompaniesForm::class)->name('empresas.edit');

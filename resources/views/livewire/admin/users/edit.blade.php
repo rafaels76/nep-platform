@@ -34,6 +34,25 @@
             @error('status') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
         </div>
 
+        @if ($user->isSpecialist())
+            <div>
+                <p class="block text-sm font-medium text-gray-700 mb-1">Currículum (CV)</p>
+                @if ($user->hasCv())
+                    <a href="{{ route('admin.usuarios.cv', $user) }}" target="_blank" rel="noopener"
+                       class="text-sm font-medium text-indigo-600 underline hover:text-indigo-900">
+                        Ver CV ({{ $user->cv_original_name }})
+                    </a>
+                    @if ($user->cv_uploaded_at)
+                        <p class="mt-1 text-xs text-gray-500">
+                            Subido el {{ $user->cv_uploaded_at->format('d/m/Y') }}
+                        </p>
+                    @endif
+                @else
+                    <p class="text-sm text-gray-500">Este freelancer aún no ha subido su CV.</p>
+                @endif
+            </div>
+        @endif
+
         <div class="flex justify-end gap-2 pt-4">
             <a href="{{ route('admin.usuarios.index') }}" class="px-4 py-2 text-sm text-gray-600 hover:text-gray-800">
                 Cancelar
