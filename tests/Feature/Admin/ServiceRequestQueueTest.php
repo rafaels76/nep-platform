@@ -135,6 +135,40 @@ class ServiceRequestQueueTest extends TestCase
         $this->assertSame($this->user->id, $case->metadata['requester']['id']);
     }
 
+    public function test_converting_a_request_activates_the_request_company_for_the_admin(): void
+    {
+        $otherCompany = $this->provisionCompany('Empresa Beta');
+        $otherUser = $this->companyUser($otherCompany);
+        $request = $this->submitRequest($otherUser, $otherCompany, $this->module, [
+            'free_text' => 'Solicitud de la Empresa Beta.',
+        ]);
+
+        // El administrador tiene activa otra empresa al momento de convertir.
+        $this->activateCompany($this->admin, $this->company);
+
+        Livewire::actingAs($this->admin)
+            ->test(AdminRequestsShow::class, ['serviceRequest' => $request])
+            ->call('convert')
+            ->assertHasNoErrors();
+
+        $case = OperationalCase::firstOrFail();
+
+        $this->assertSame($otherCompany->id, session('active_company_id'));
+        $this->assertSame($otherCompany->id, $case->company_id);
+
+        $this->actingAs($this->admin)
+            ->withSession(['active_company_id' => $otherCompany->id])
+            ->get(route('casos.show', $case))
+            ->assertOk()
+            ->assertSee($case->title);
+
+        $this->actingAs($this->admin)
+            ->withSession(['active_company_id' => $otherCompany->id])
+            ->get(route('casos.index'))
+            ->assertOk()
+            ->assertSee($case->title);
+    }
+
     public function test_environmental_request_is_converted_with_environmental_case_type(): void
     {
         $environmentModule = ServiceModule::where('code', '01-02')->firstOrFail();

@@ -82,7 +82,9 @@
 
                     <button type="button" wire:click="convert"
                             wire:confirm="¿Convertir esta solicitud en un Caso Operacional?"
-                            class="rounded bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+                            wire:loading.attr="disabled"
+                            wire:target="convert"
+                            class="rounded bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
                         Convertir en caso
                     </button>
                     @error('conversion') <span class="block text-xs text-red-500">{{ $message }}</span> @enderror

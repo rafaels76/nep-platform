@@ -109,6 +109,10 @@ class Show extends Component
             return;
         }
 
+        // El caso pertenece a la empresa de la solicitud: se activa esa empresa
+        // para que el redireccionamiento y el listado de Casos lo muestren.
+        session()->put('active_company_id', $this->serviceRequest->company_id);
+
         session()->flash('status', 'Solicitud convertida en Caso Operacional.');
 
         return redirect()->route('casos.show', $case);
