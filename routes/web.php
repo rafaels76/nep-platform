@@ -4,6 +4,7 @@ use App\Http\Controllers\ActiveCompanyController;
 use App\Http\Controllers\Admin\UserCvController;
 use App\Http\Controllers\CaseAttachmentController;
 use App\Http\Controllers\ProfileCvController;
+use App\Http\Controllers\QuotationPrintController;
 use App\Http\Controllers\ServiceRequestAttachmentController;
 use App\Livewire\Admin\Catalog\Index as AdminCatalogIndex;
 use App\Livewire\Admin\Catalog\NormIndex as AdminCatalogNormIndex;
@@ -11,6 +12,9 @@ use App\Livewire\Admin\Catalog\OfferingForm as AdminCatalogOfferingForm;
 use App\Livewire\Admin\Catalog\OptionIndex as AdminCatalogOptionIndex;
 use App\Livewire\Admin\Companies\Form as AdminCompaniesForm;
 use App\Livewire\Admin\Companies\Index as AdminCompaniesIndex;
+use App\Livewire\Admin\Quotations\Index as AdminQuotationsIndex;
+use App\Livewire\Admin\Quotations\Parameters as AdminQuotationsParameters;
+use App\Livewire\Admin\Quotations\Show as AdminQuotationsShow;
 use App\Livewire\Admin\Requests\Index as AdminRequestsIndex;
 use App\Livewire\Admin\Requests\Show as AdminRequestsShow;
 use App\Livewire\Admin\Users\Create as AdminUsersCreate;
@@ -21,6 +25,8 @@ use App\Livewire\Cases\Show as CasesShow;
 use App\Livewire\Catalog\Index as CatalogIndex;
 use App\Livewire\Catalog\Show as CatalogShow;
 use App\Livewire\Dashboard;
+use App\Livewire\Quotations\Index as QuotationsIndex;
+use App\Livewire\Quotations\Show as QuotationsShow;
 use App\Livewire\Requests\Index as RequestsIndex;
 use App\Livewire\Requests\Show as RequestsShow;
 use Illuminate\Support\Facades\Route;
@@ -65,6 +71,23 @@ Route::middleware(['auth', 'verified', 'admin'])
         Route::get('/catalogo/opciones', AdminCatalogOptionIndex::class)->name('catalogo.opciones');
     });
 
+    // Módulo OP03: accesible a personal interno con permisos comerciales
+    // (admin, OP03, Dirección). Los componentes validan el rol interno.
+    Route::middleware(['auth', 'verified'])
+        ->prefix('admin')
+        ->name('admin.')
+        ->group(function () {
+            Route::get('/cotizaciones', AdminQuotationsIndex::class)
+                ->middleware('can:cotizaciones.ver')
+                ->name('cotizaciones.index');
+            Route::get('/cotizaciones/parametros', AdminQuotationsParameters::class)
+                ->middleware('can:tarifas.ver')
+                ->name('cotizaciones.parametros');
+            Route::get('/cotizaciones/{quotation}', AdminQuotationsShow::class)
+                ->middleware('can:cotizaciones.ver')
+                ->name('cotizaciones.show');
+        });
+
 
 Route::get('/casos', CasesIndex::class)
     ->middleware(['auth', 'verified'])
@@ -102,6 +125,18 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/solicitudes/{serviceRequest}/adjuntos/{attachment}', ServiceRequestAttachmentController::class)
         ->middleware('can:solicitudes.ver')
         ->name('solicitudes.adjuntos');
+
+    Route::get('/cotizaciones', QuotationsIndex::class)
+        ->middleware('can:cotizaciones.ver')
+        ->name('cotizaciones.index');
+
+    Route::get('/cotizaciones/{quotation}', QuotationsShow::class)
+        ->middleware('can:cotizaciones.ver')
+        ->name('cotizaciones.show');
+
+    Route::get('/cotizaciones/{quotation}/imprimir', QuotationPrintController::class)
+        ->middleware('can:cotizaciones.ver')
+        ->name('cotizaciones.imprimir');
 });
 
 require __DIR__ . '/auth.php';

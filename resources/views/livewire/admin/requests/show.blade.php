@@ -17,6 +17,54 @@
         <x-service-request-detail :service-request="$serviceRequest" />
     </div>
 
+    @if ($serviceRequest->latestQuotation)
+        <div class="mt-6 rounded-lg border border-orange-200 bg-orange-50 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-sm font-semibold text-gray-900">Cotización OP03</h2>
+                    <p class="mt-1 text-xs text-gray-600">
+                        {{ $serviceRequest->latestQuotation->displayReference() }} ·
+                        <span class="font-medium">{{ $serviceRequest->latestQuotation->status->label() }}</span> ·
+                        {{ $serviceRequest->latestQuotation->currency }}
+                        {{ number_format((float) $serviceRequest->latestQuotation->client_total, 2, '.', ',') }}
+                    </p>
+                    @if ($serviceRequest->contract)
+                        <p class="mt-1 text-xs text-gray-600">
+                            Contrato: <span class="font-medium">{{ $serviceRequest->contract->reference }}</span>
+                        </p>
+                    @endif
+                </div>
+                @can('cotizaciones.ver')
+                    <a href="{{ route('admin.cotizaciones.show', $serviceRequest->latestQuotation) }}" wire:navigate
+                       class="rounded border border-orange-300 bg-white px-3 py-1.5 text-sm text-orange-800 hover:bg-orange-100">
+                        Abrir cotización
+                    </a>
+                @endcan
+            </div>
+            @if ($serviceRequest->latestQuotation->status !== \App\Enums\QuotationStatus::Aceptada && ! $serviceRequest->isConverted())
+                <p class="mt-2 text-xs text-orange-800">
+                    La conversión en caso requiere que la oferta vigente sea aceptada por el cliente.
+                </p>
+            @endif
+        </div>
+    @elseif (! $serviceRequest->isConverted() && $serviceRequest->status !== \App\Enums\ServiceRequestStatus::Descartado)
+        <div class="mt-6 rounded-lg border border-orange-200 bg-orange-50/60 p-5">
+            <h2 class="text-sm font-semibold text-gray-900">Cotización OP03</h2>
+            <p class="mt-1 text-xs text-gray-600">
+                Este requerimiento todavía no tiene cotización. OP03 debe aclarar el alcance, costear, obtener aprobación
+                interna y registrar la aceptación del cliente antes de la ejecución.
+            </p>
+            @can('cotizaciones.crear')
+                <button type="button" wire:click="startQuotation"
+                        wire:confirm="¿Abrir expediente de cotización OP03 para esta solicitud?"
+                        class="mt-3 rounded bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700">
+                    Iniciar cotización OP03
+                </button>
+            @endcan
+            @error('quotation') <span class="mt-2 block text-xs text-red-600">{{ $message }}</span> @enderror
+        </div>
+    @endif
+
     @if ($serviceRequest->isConverted())
         <div class="mt-6 rounded border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
             Esta solicitud ya fue convertida en caso.
@@ -67,28 +115,35 @@
                     Acción manual y explícita. Solo aquí se crea el caso; no se genera precio, contrato ni asignación automática.
                 </p>
 
-                <div class="mt-4 space-y-3">
-                    <div>
-                        <label class="mb-1 block text-xs font-medium text-gray-600">Título del caso</label>
-                        <input type="text" wire:model="conversionTitle" class="w-full rounded border-gray-300 text-sm">
-                        @error('conversionTitle') <span class="mt-1 block text-xs text-red-500">{{ $message }}</span> @enderror
-                    </div>
+                @if ($serviceRequest->canBeConverted())
+                    <div class="mt-4 space-y-3">
+                        <div>
+                            <label class="mb-1 block text-xs font-medium text-gray-600">Título del caso</label>
+                            <input type="text" wire:model="conversionTitle" class="w-full rounded border-gray-300 text-sm">
+                            @error('conversionTitle') <span class="mt-1 block text-xs text-red-500">{{ $message }}</span> @enderror
+                        </div>
 
-                    <div>
-                        <label class="mb-1 block text-xs font-medium text-gray-600">Descripción / alcance para el caso</label>
-                        <textarea rows="5" wire:model="conversionDescription" class="w-full rounded border-gray-300 text-sm"></textarea>
-                        @error('conversionDescription') <span class="mt-1 block text-xs text-red-500">{{ $message }}</span> @enderror
-                    </div>
+                        <div>
+                            <label class="mb-1 block text-xs font-medium text-gray-600">Descripción / alcance para el caso</label>
+                            <textarea rows="5" wire:model="conversionDescription" class="w-full rounded border-gray-300 text-sm"></textarea>
+                            @error('conversionDescription') <span class="mt-1 block text-xs text-red-500">{{ $message }}</span> @enderror
+                        </div>
 
-                    <button type="button" wire:click="convert"
-                            wire:confirm="¿Convertir esta solicitud en un Caso Operacional?"
-                            wire:loading.attr="disabled"
-                            wire:target="convert"
-                            class="rounded bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
-                        Convertir en caso
-                    </button>
-                    @error('conversion') <span class="block text-xs text-red-500">{{ $message }}</span> @enderror
-                </div>
+                        <button type="button" wire:click="convert"
+                                wire:confirm="¿Convertir esta solicitud en un Caso Operacional?"
+                                wire:loading.attr="disabled"
+                                wire:target="convert"
+                                class="rounded bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50">
+                            Convertir en caso
+                        </button>
+                        @error('conversion') <span class="block text-xs text-red-500">{{ $message }}</span> @enderror
+                    </div>
+                @else
+                    <p class="mt-4 rounded border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                        La conversión está bloqueada mientras la cotización OP03 no tenga aceptación expresa del cliente y
+                        contrato formalizado (o mientras la solicitud esté en cotización/rechazada).
+                    </p>
+                @endif
             </section>
         </div>
     @endif

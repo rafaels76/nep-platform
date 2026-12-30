@@ -49,6 +49,11 @@ new class extends Component
                             {{ __('Solicitudes') }}
                         </x-nav-link>
                         @endcan
+                        @can('cotizaciones.ver')
+                        <x-nav-link :href="route('cotizaciones.index')" :active="request()->routeIs('cotizaciones.*')" wire:navigate>
+                            {{ __('Cotizaciones') }}
+                        </x-nav-link>
+                        @endcan
                     @endunless
                     @if(auth()->user()->isAdmin())
                     <x-nav-link :href="route('admin.usuarios.index')" :active="request()->routeIs('admin.usuarios.*')">
@@ -59,6 +64,9 @@ new class extends Component
                     </x-nav-link>
                     <x-nav-link :href="route('admin.solicitudes.index')" :active="request()->routeIs('admin.solicitudes.*')" wire:navigate>
                         {{ __('Solicitudes OP04') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('admin.cotizaciones.index')" :active="request()->routeIs('admin.cotizaciones.*')" wire:navigate>
+                        {{ __('Cotizaciones OP03') }}
                     </x-nav-link>
                     <x-nav-link :href="route('admin.catalogo.index')" :active="request()->routeIs('admin.catalogo.*')" wire:navigate>
                         {{ __('Catálogo') }}
@@ -135,6 +143,11 @@ new class extends Component
                         {{ __('Solicitudes') }}
                     </x-responsive-nav-link>
                 @endcan
+                @can('cotizaciones.ver')
+                    <x-responsive-nav-link :href="route('cotizaciones.index')" :active="request()->routeIs('cotizaciones.*')" wire:navigate>
+                        {{ __('Cotizaciones') }}
+                    </x-responsive-nav-link>
+                @endcan
             @endunless
             @if(auth()->user()->isAdmin())
                 <x-responsive-nav-link :href="route('admin.usuarios.index')" :active="request()->routeIs('admin.usuarios.*')">
@@ -145,6 +158,9 @@ new class extends Component
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.solicitudes.index')" :active="request()->routeIs('admin.solicitudes.*')" wire:navigate>
                     {{ __('Solicitudes OP04') }}
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.cotizaciones.index')" :active="request()->routeIs('admin.cotizaciones.*')" wire:navigate>
+                    {{ __('Cotizaciones OP03') }}
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('admin.catalogo.index')" :active="request()->routeIs('admin.catalogo.*')" wire:navigate>
                     {{ __('Catálogo') }}

@@ -41,11 +41,13 @@ class ConvertServiceRequestToCase
                 ->firstOrFail();
 
             if (! $request->canBeConverted()) {
-                throw ValidationException::withMessages([
-                    'conversion' => $request->isConverted()
-                        ? 'Esta solicitud ya fue convertida en Caso Operacional.'
-                        : 'Una solicitud descartada no puede convertirse en caso.',
-                ]);
+                $message = match (true) {
+                    $request->isConverted() => 'Esta solicitud ya fue convertida en Caso Operacional.',
+                    $request->status === \App\Enums\ServiceRequestStatus::Descartado => 'Una solicitud descartada no puede convertirse en caso.',
+                    default => 'La solicitud está en cotización OP03: la conversión requiere oferta aceptada por el cliente y contrato formalizado.',
+                };
+
+                throw ValidationException::withMessages(['conversion' => $message]);
             }
 
             $request->load(['selections', 'company', 'creator']);
@@ -62,6 +64,16 @@ class ConvertServiceRequestToCase
                 channel: 'catalogo_web',
                 metadata: $this->metadata($request),
             ));
+
+            $latestQuotation = $request->latestQuotation()->first();
+            if ($latestQuotation) {
+                $latestQuotation->update(['operational_case_id' => $case->id]);
+            }
+
+            $contract = $request->contract()->first();
+            if ($contract) {
+                $contract->update(['operational_case_id' => $case->id]);
+            }
 
             $request->update([
                 'status' => ServiceRequestStatus::Convertido,
@@ -121,6 +133,17 @@ class ConvertServiceRequestToCase
             $parts[] = 'Referencia normativa: '.collect([$norm, $edition, $clause])->filter()->implode(' · ').'.';
         }
 
+        $quotation = $request->latestQuotation()->first();
+        if ($quotation) {
+            $parts[] = 'Cotización aceptada: '.$quotation->displayReference()
+                .' · Total cliente '.number_format((float) $quotation->client_total, 2).' '.$quotation->currency.'.';
+        }
+
+        $contract = $request->contract()->first();
+        if ($contract) {
+            $parts[] = 'Contrato formalizado: '.$contract->reference.'.';
+        }
+
         return implode("\n\n", $parts);
     }
 
@@ -128,9 +151,27 @@ class ConvertServiceRequestToCase
     {
         $filters = $request->filters ?? [];
 
+        $quotation = $request->latestQuotation()->first();
+        $contract = $request->contract()->first();
+
         return [
             'service_request_id' => $request->id,
             'service_request_reference' => $request->reference,
+            'quotation' => $quotation ? [
+                'id' => $quotation->id,
+                'reference' => $quotation->reference,
+                'version' => $quotation->version,
+                'status' => $quotation->status->value,
+                'net_price' => (float) $quotation->net_price,
+                'client_total' => (float) $quotation->client_total,
+                'currency' => $quotation->currency,
+                'accepted_at' => $quotation->accepted_at?->toIso8601String(),
+            ] : null,
+            'contract' => $contract ? [
+                'id' => $contract->id,
+                'reference' => $contract->reference,
+                'accepted_version' => $contract->accepted_version,
+            ] : null,
             'source' => 'catalogo_web',
             'family' => $request->snapshot['family'] ?? null,
             'module' => $request->snapshot['module'] ?? null,

@@ -5,6 +5,7 @@ namespace App\Livewire\Admin\Requests;
 use App\Enums\ServiceRequestStatus;
 use App\Models\ServiceRequest;
 use App\Services\ConvertServiceRequestToCase;
+use App\Services\CreateQuotationFromServiceRequest;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
@@ -32,11 +33,39 @@ class Show extends Component
             'selections',
             'attachments',
             'convertedCase',
+            'quotations.creator',
+            'latestQuotation',
+            'contract',
             'activities' => fn ($query) => $query->with('causer')->latest(),
         ]);
 
         $this->conversionTitle = $serviceRequest->title;
         $this->conversionDescription = $serviceRequest->free_text ?? '';
+    }
+
+    public function startQuotation(CreateQuotationFromServiceRequest $service)
+    {
+        abort_unless(auth()->user()->can('cotizaciones.crear') || auth()->user()->can('cotizaciones.gestionar'), 403);
+
+        try {
+            $quotation = $service->handle($this->serviceRequest, auth()->user());
+        } catch (AuthorizationException $exception) {
+            $this->addError('quotation', $exception->getMessage());
+
+            return null;
+        } catch (ValidationException $exception) {
+            foreach ($exception->errors() as $field => $messages) {
+                foreach ($messages as $message) {
+                    $this->addError($field, $message);
+                }
+            }
+
+            return null;
+        }
+
+        session()->flash('status', 'Expediente de cotización OP03 abierto.');
+
+        return redirect()->route('admin.cotizaciones.show', $quotation);
     }
 
     public function markUnderReview(): void
