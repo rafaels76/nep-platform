@@ -9,6 +9,7 @@ En palabras simples, el sistema permite:
 - Ver los servicios disponibles en el catálogo.
 - Enviar una solicitud de servicio cuando una empresa necesita apoyo.
 - Revisar el estado de las solicitudes enviadas.
+- Revisar ofertas (cotizaciones OP03), imprimirlas y registrar la aceptación, el rechazo o cambios.
 - Consultar y dar seguimiento a los casos de trabajo.
 - Gestionar empresas, usuarios y catálogo (según el rol/permisos).
 - Dejar una huella clara de lo que se ha pedido, revisado y atendido.
@@ -24,8 +25,10 @@ Antes de usar el sistema, conviene conocer estos términos:
 - **Módulo**: parte de una familia de servicios. Actualmente están disponibles los módulos **01-01 Gestión de Calidad**, **01-02 Gestión Ambiental**, **01-03 Seguridad y Salud en el Trabajo** y **01-04 Sistemas Integrados de Gestión**.
 - **Servicio**: apoyo concreto del catálogo que NEP ofrece (por ejemplo, «Diagnóstico ISO 9001», «Diseño e implementación SGA» o «Auditoría SST»). Es una opción que se puede seleccionar al describir una necesidad; por sí solo no inicia ningún trabajo.
 - **Solicitud**: pedido o requerimiento que envía la empresa desde el catálogo. Es la forma de registrar «necesitamos apoyo con esto». Enviar una solicitud no crea un contrato ni asigna a nadie: primero NEP la revisa. Puede incluir uno o varios servicios seleccionados, texto libre, filtros y archivos de apoyo.
+- **Cotización / oferta (OP03)**: propuesta técnica y económica que prepara NEP cuando una solicitud requiere cotizar. Incluye alcance, entregables, cronograma, precio y condiciones. La empresa la revisa y decide si la acepta, la rechaza o pide cambios.
+- **Contrato**: documento que NEP formaliza automáticamente cuando la empresa acepta una oferta OP03. Vincula la versión aceptada y habilita la conversión de la solicitud en caso.
 - **Caso**: seguimiento del trabajo ya en marcha. Un caso puede nacer de una solicitud (cuando NEP la convierte) o crearse directamente. Tiene estado, responsable asignado, historial y archivos adjuntos (entregables).
-- **Estado**: indica en qué momento va una solicitud o un caso.
+- **Estado**: indica en qué momento va una solicitud, una cotización o un caso.
 - **Adjunto**: archivo que se sube junto con una solicitud o con un caso (por ejemplo, un documento PDF, un informe o una imagen).
 - **Administrador**: usuario con acceso a funciones de administración (usuarios, empresas, solicitudes administrativas y catálogo administrativo).
 - **Tipo de usuario**: se define al crear la cuenta (**Empresa**, **Freelancer** o **Administrador**) y determina qué casos puede ver y si puede asignar trabajo.
@@ -41,7 +44,7 @@ Estas tres palabras se usan seguido, pero significan cosas distintas:
 | **Solicitud** | El pedido de la empresa cuando necesita apoyo; puede mencionar uno o varios servicios | Usuario de la empresa | **Solicitudes** | «Queremos revisar ISO 9001 y ordenar los documentos» |
 | **Caso** | El seguimiento del trabajo que se va a ejecutar, con estado, responsable e historial | NEP al convertir una solicitud, o usuario con permiso directamente | **Casos** | «Diagnóstico ISO 9001 Empresa Alfa», asignado a un freelancer |
 
-En secuencia: usted elige o describe lo que necesita y **envía una solicitud** (los **servicios** son ayudas para precisar ese pedido); NEP la revisa y, si procede, la **convierte en caso**; a partir de ahí el trabajo se sigue y se documenta en **Casos**.
+En secuencia: usted elige o describe lo que necesita y **envía una solicitud** (los **servicios** son ayudas para precisar ese pedido); NEP la revisa. Si la solicitud requiere oferta comercial, NEP prepara una **cotización OP03** y la empresa la **acepta** (con contrato formalizado) antes de que la solicitud se **convierta en caso**. Si no requiere cotización, NEP puede convertirla directamente. A partir del caso, el trabajo se sigue y se documenta en **Casos**.
 
 > Navegar el catálogo o marcar servicios **no crea** ni solicitud ni caso. Solo se registra algo cuando se pulsa **Enviar requerimiento**.
 
@@ -81,6 +84,8 @@ Dependiendo de la configuración, puede ver estas opciones:
 
 - **Registrarme como freelancer**: crea su cuenta como especialista. Luego un administrador debe asignarle empresa y rol.
 - **Registrar mi empresa**: crea la empresa y el usuario principal de la empresa.
+
+Después de registrarse, recibirá un correo para confirmar su dirección. **Debe hacer clic en el enlace de verificación para poder entrar al sistema**; si no llega el correo, revise la carpeta de spam o correo no deseado. Por seguridad, el registro público permite máximo 3 intentos por hora desde la misma conexión e incluye controles automáticos contra registros falsos.
 
 Si usted es cliente de una empresa que ya usa NEP, normalmente el administrador le creará su usuario.
 
@@ -124,6 +129,7 @@ Las opciones que verá dependen de su usuario y permisos.
 - **Casos**: seguimiento de trabajos.
 - **Catálogo**: servicios disponibles (si tiene permiso).
 - **Solicitudes**: requerimientos enviados por la empresa (si tiene permiso).
+- **Cotizaciones**: ofertas emitidas por NEP para la empresa activa (rol `empresa` y personal interno NEP).
 - **Profile**: datos de su cuenta.
 
 ### Opciones de administración (solo administradores)
@@ -131,6 +137,7 @@ Las opciones que verá dependen de su usuario y permisos.
 - **Administración**: gestión de usuarios.
 - **Empresas**: gestión de empresas.
 - **Solicitudes OP04**: gestión administrativa de solicitudes.
+- **Cotizaciones OP03**: gestión interna de cotizaciones y ofertas; desde allí se accede a **Tarifas y parámetros**.
 - **Catálogo** (admin): administración del catálogo (familias/módulos/componentes/servicios), normas y opciones.
 
 ### Empresa activa (selector)
@@ -154,7 +161,9 @@ Para entender por qué dos personas ven cosas distintas en la plataforma, hay qu
    - `freelancer`
    - `freelancer-senior`
 
-**Regla clave:** el **Tipo** controla la *visibilidad de los casos* y la *capacidad de asignar*; el **Rol** controla los *permisos* (crear casos, enviar solicitudes, ver solicitudes, etc.). El rol se define **por empresa**, así que una persona puede ser `freelancer` en una empresa y `freelancer-senior` o `empresa` en otra.
+Además, para el **personal interno de NEP** existen roles globales (no se asignan por empresa): `admin` (acceso completo), `op03` (prepara, gestiona y emite cotizaciones) y `direccion` (aprueba ofertas y administra tarifas). Desde la pantalla de administración los nuevos usuarios de tipo **Administrador** reciben el rol `admin`; los roles `op03` y `direccion` se asignan a nivel interno por el equipo técnico.
+
+**Regla clave:** el **Tipo** controla la *visibilidad de los casos* y la *capacidad de asignar*; el **Rol** controla los *permisos* (crear casos, enviar solicitudes, ver y aceptar cotizaciones, etc.). El rol por empresa se define **por empresa**, así que una persona puede ser `freelancer` en una empresa y `freelancer-senior` o `empresa` en otra.
 
 #### Permisos de cada rol dentro de una empresa
 
@@ -166,6 +175,7 @@ Para entender por qué dos personas ven cosas distintas en la plataforma, hay qu
 | Crear un caso manualmente | No | No | Sí |
 | Enviar solicitudes desde el catálogo | No | No | Sí |
 | Ver solicitudes de la empresa y sus adjuntos | No | No | Sí |
+| Ver cotizaciones y aceptar, rechazar o pedir cambios en ofertas | No | No | Sí |
 | Ver datos de la empresa | Sí | Sí | Sí |
 | Consultar especialistas (`especialistas.ver`) | No | Sí | Sí |
 
@@ -194,6 +204,14 @@ En cambio, un usuario **Tipo Empresa + rol `empresa`** ve **todos los casos de l
 | Administrar usuarios, empresas, solicitudes y catálogo | **Administrador** | No requiere rol por empresa |
 
 > Asignar el rol `empresa` a un freelancer solo para que pueda enviar solicitudes funciona, pero **no lo convierte en coordinador**: seguirá viendo únicamente sus propios casos y no podrá distribuir trabajo.
+
+#### Roles internos de NEP para cotizaciones OP03
+
+| Rol global | Qué puede hacer en OP03 |
+| --- | --- |
+| `op03` | Iniciar y editar cotizaciones, recalcular, enviar a revisión y aprobación, emitir ofertas, crear nuevas versiones, cancelar y consultar tarifas. |
+| `direccion` | Aprobar o devolver a borrador, emitir ofertas, consultar y actualizar **Tarifas y parámetros**. |
+| `admin` | Todas las funciones anteriores, además de administrar empresas, usuarios y catálogo. |
 
 ## 6. Catálogo de servicios
 
@@ -396,6 +414,9 @@ En el menú **Solicitudes** puede ver los requerimientos enviados.
 - **Recibido**: NEP ya recibió la solicitud.
 - **En revisión**: NEP la está revisando.
 - **Clasificado**: NEP la revisó y la dejó organizada e identificada para decidir el siguiente paso; todavía no es un caso.
+- **En cotización OP03**: NEP está preparando, aprobando o esperando la decisión sobre la oferta.
+- **Cotización aceptada**: la empresa aceptó la oferta y NEP formalizó el contrato; ya puede convertirse en caso.
+- **Cotización rechazada**: la empresa rechazó la oferta; OP03 puede preparar una nueva versión o la solicitud puede clasificarse/descartarse.
 - **Convertido en caso**: la solicitud pasó a seguimiento como caso.
 - **Descartado**: no se continuará con esa solicitud (con motivo registrado).
 
@@ -405,11 +426,11 @@ Que una solicitud aparezca como **Clasificada** significa que un administrador d
 
 - **No crea un caso todavía** ni asigna a un freelancer.
 - **No cambia lo que usted envió**: se conservan el texto, los servicios seleccionados, los filtros y los archivos adjuntos de la solicitud.
-- El objetivo es que NEP tenga claro de qué se trata y pueda definir el siguiente paso: normalmente **convertirla en caso** (donde se ajustan el título y la descripción del trabajo) o, si no procede, **descartarla** con motivo.
+- El objetivo es que NEP tenga claro de qué se trata y pueda definir el siguiente paso: **iniciar una cotización OP03**, **convertirla en caso** (donde se ajustan el título y la descripción del trabajo) o, si no procede, **descartarla** con motivo.
 - El seguimiento sigue en **Solicitudes**. Solo cuando el estado cambia a **Convertido en caso** aparece el trabajo en **Casos**, con responsable, estado de ejecución e historial.
-- Una vez **Clasificada**, la solicitud ya no vuelve a **Recibido** ni a **En revisión**: desde ese estado solo puede pasar a **Convertido en caso** o **Descartado**.
+- Una vez **Clasificada**, la solicitud ya no vuelve a **Recibido** ni a **En revisión**: desde ese estado puede pasar a **En cotización OP03**, **Convertido en caso** o **Descartado**.
 
-En palabras sencillas: **Clasificada = «NEP ya la leyó, la entendió y la tiene lista para pasar a caso»**. Si ve ese estado y aún no aparece en **Casos**, significa que la conversión al caso todavía no se ha hecho.
+En palabras sencillas: **Clasificada = «NEP ya la leyó, la entendió y está listo para decidir el siguiente paso»**. Si ve ese estado y aún no aparece en **Casos**, significa que todavía falta la cotización o la conversión al caso.
 
 ## 9. Gestión administrativa de solicitudes (administradores)
 
@@ -424,7 +445,10 @@ Los administradores pueden gestionar solicitudes desde **Solicitudes OP04** (adm
   - **Poner en revisión**
   - **Clasificar**
   - **Descartar** (requiere motivo)
-- Convertir una solicitud en caso.
+- **Iniciar cotización OP03** para preparar una oferta (si no existe una cotización previa para esa solicitud).
+- Convertir una solicitud en caso (según las reglas de la sección 16).
+
+En la ficha administrativa aparece una tarjeta **Cotización OP03**: si ya existe una oferta, muestra su referencia, versión, estado, total cliente, contrato (si lo hay) y el botón **Abrir cotización**; si todavía no existe, permite **Iniciar cotización OP03** (según permisos).
 
 ### Convertir una solicitud en caso
 
@@ -434,7 +458,7 @@ En el detalle administrativo de la solicitud:
 2. Revise o ajuste la **Descripción / alcance para el caso**.
 3. Haga clic en **Convertir en caso**.
 
-El sistema crea el caso y vincula la solicitud con ese caso.
+El sistema crea el caso y vincula la solicitud con ese caso. Si la solicitud tiene una cotización OP03, el botón solo está habilitado cuando la oferta vigente fue **aceptada por el cliente** y NEP formalizó el contrato; de lo contrario se muestra un aviso explicando el bloqueo.
 
 ## 10. Consultar y gestionar casos
 
@@ -543,6 +567,16 @@ En **Profile** puede revisar o actualizar datos de su cuenta, según las opcione
 
 Use esta sección para mantener su información correcta y cambiar su contraseña cuando sea necesario.
 
+### Curriculum vitae (CV) para freelancers
+
+Si su usuario es **Freelancer**, en el perfil encontrará la sección **Curriculum vitae (CV)**:
+
+- Puede subir un **archivo PDF de hasta 10 MB** con **Subir CV (PDF)** o reemplazarlo con **Reemplazar CV (PDF)**.
+- El enlace **Ver CV actual** permite abrir el archivo subido; también se muestra la fecha de carga.
+- El CV se guarda de forma privada: solo usted y el administrador pueden consultarlo (el administrador ve el enlace **Ver CV** al editar el usuario).
+
+Tener el CV actualizado ayuda a NEP a verificar la capacidad del especialista al preparar cotizaciones OP03.
+
 ## 13. Buenas prácticas para dejar una buena huella
 
 - Escriba solicitudes claras y concretas.
@@ -588,6 +622,29 @@ Use esta sección para mantener su información correcta y cambiar su contraseñ
 
 - Esto es normal. El botón **Cancelar** limpia el formulario a propósito para no dejar registros incompletos.
 
+### No recibí el correo de verificación al registrarme
+
+- Revise la carpeta de correo no deseado (spam).
+- Si superó 3 intentos de registro en menos de una hora desde la misma conexión, espere antes de volver a intentar.
+- Si el correo sigue sin llegar, pida al administrador que revise la configuración de correo.
+
+### No veo ofertas en Cotizaciones
+
+- Solo se muestran ofertas **emitidas** (o ya decididas) de la **empresa activa**. Los borradores y las cotizaciones en aprobación interna no son visibles para la empresa.
+- Confirme que seleccionó la empresa correcta en el selector superior.
+- Si la oferta está **vencida**, pida a OP03 una nueva versión.
+
+### No puedo aceptar una oferta
+
+- Debe indicar **Nombre del representante**, **Cargo** y confirmar que tiene facultades para aceptar en nombre de la empresa.
+- La oferta debe estar vigente y en estado **Emitida al cliente**.
+- La aceptación se registra sobre una versión específica; si hubo cambios, debe aceptar la versión nueva.
+
+### No puedo convertir una solicitud en caso
+
+- Si la solicitud está **En cotización OP03** o **Cotización rechazada**, primero debe existir una oferta **aceptada por el cliente** y un contrato formalizado.
+- Si la empresa pidió cambios o rechazó la oferta, OP03 debe crear una **nueva versión** y obtener una nueva aceptación.
+
 ### Mi cuenta fue deshabilitada
 
 - Contacte al administrador para revisar su acceso.
@@ -601,3 +658,132 @@ Use esta sección para mantener su información correcta y cambiar su contraseñ
 5. Describir la necesidad y seleccionar servicios.
 6. Revisar y enviar el requerimiento.
 7. Hacer seguimiento en **Solicitudes** y **Casos**.
+8. Si NEP emite una oferta, revisarla y aceptarla, rechazarla o solicitar cambios en **Cotizaciones**.
+
+## 16. Cotizaciones y ofertas (OP03)
+
+La plataforma permite gestionar la etapa comercial OP03 entre la revisión de una solicitud y la creación de un caso operativo:
+aclaración comercial, costeo, aprobación interna, emisión de la oferta y aceptación expresa del cliente.
+
+Cada cotización tiene una referencia (por ejemplo `COT-20261230-XXXXXX`) y un número de versión (`v1`, `v2`, …). Si la oferta
+cambia, se crea una **nueva versión** conservando la misma referencia; la aceptación del cliente siempre se registra sobre
+una versión concreta.
+
+### 16.1. Para empresas (clientes)
+
+1. En el menú **Cotizaciones** verá **Cotizaciones y ofertas recibidas**: el listado de ofertas de la **empresa activa**
+   (columnas **Oferta**, **Servicio**, **Estado**, **Total** y **Vigencia**). También puede volver a sus solicitudes con
+   **Mis solicitudes**.
+2. Haga clic en la referencia de la oferta (`REF · vN`) para abrir **Propuesta técnica y económica**. Allí puede revisar
+   **Datos de la oferta**, **Alcance y resultados**, **Entregables y aceptación**, **Cronograma** y **Precio y condiciones
+   comerciales**.
+3. Pulse **Ver / imprimir oferta** para abrir la vista de impresión y usar **Imprimir / Guardar PDF**.
+4. Si la oferta está **Emitida al cliente** y dentro de su vigencia, encontrará **Decisión de la empresa sobre la oferta**:
+   - **Aceptar oferta**: indique **Nombre del representante** y **Cargo**, marque la casilla *«Confirmo que tengo facultades
+     para aceptar esta oferta en nombre de la empresa»* y, si lo desea, adjunte **Evidencia firmada** (PDF, Word o imagen,
+     hasta 10 MB) y una **Fecha estimada de inicio**. Al confirmar, se registra la aceptación y NEP formaliza el contrato
+     (`CTR-…`).
+   - **Solicitar cambios**: escriba el detalle en **Comentarios / cambios solicitados**. La oferta queda en
+     **Cambios solicitados** y OP03 preparará una nueva versión.
+   - **Rechazar oferta**: indique el motivo en **Comentarios / cambios solicitados**. La oferta queda en
+     **Rechazada por el cliente** y la solicitud pasa a **Cotización rechazada**.
+
+La empresa no ve costos internos, honorarios de especialistas ni márgenes de NEP. En la ficha queda un **Historial de
+decisiones del cliente** con la versión, la persona que decidió, la fecha y los comentarios.
+
+La **aprobación interna** de NEP y la **aceptación del cliente** son dos eventos distintos: aceptar la oferta no inicia los
+trabajos por sí solo; NEP formaliza el contrato y habilita la conversión de la solicitud en caso. Una oferta **vencida** no
+puede aceptarse: solicite a NEP una nueva versión.
+
+### 16.2. Para el equipo interno de NEP (Admin / OP03 / Dirección)
+
+**Dónde se gestiona**
+
+- **Solicitudes OP04**: en el detalle de una solicitud aparece la tarjeta **Cotización OP03**, con el botón
+  **Iniciar cotización OP03** (si aún no tiene cotización, no está convertida ni descartada) o con el enlace
+  **Abrir cotización** y el contrato asociado (si ya existe).
+- **Cotizaciones OP03**: listado interno con filtros por **Estado**, **Empresa** y **Buscar**, y el bloque
+  **Iniciar expediente de cotización** para elegir una solicitud recibida, en revisión o clasificada.
+- **Tarifas y parámetros**: acceso desde el listado de **Cotizaciones OP03** (vea más abajo).
+
+> El enlace **Cotizaciones OP03** del menú aparece para administradores; el personal con roles `op03` o `dirección`
+> accede a las pantallas internas según sus permisos y además ve **Cotizaciones** en el menú general.
+
+**Paso 1: Abrir el expediente**
+
+Al pulsar **Iniciar cotización OP03**, el sistema crea la versión 1 en **Borrador** y precarga cliente, contacto, título,
+necesidad, alcance preliminar y servicios seleccionados. La solicitud pasa al estado **En cotización OP03**. En
+**Ruta comercial** puede elegir: **Oferta directa**, **Diagnóstico inicial contratado**, **Continuidad** o
+**Cambio de alcance**.
+
+**Paso 2: Completar el expediente y recalcular**
+
+El expediente reúne siete secciones:
+
+1. **Cliente, origen y ruta comercial**: título del servicio, ruta comercial e interlocutor (nombre, cargo, correo, teléfono).
+2. **Alcance y entregables**: necesidad y objetivo, alcance, exclusiones, resultados esperados, aportes del cliente,
+   dependencias y supuestos, controles y equipo. Permite hasta **4 entregables** con su **Criterio de aceptación**.
+3. **Recursos profesionales y HH**: hasta **20 líneas** con especialidad, categoría (**Junior**, **Intermedio**,
+   **Senior**, **Crítico**), horas, honorario y tarifa por HH, y evidencia de disponibilidad. Al elegir categoría, los
+   valores de referencia se completan automáticamente.
+4. **Costos directos e indirectos / contingencias**: hasta **30 líneas** con concepto, justificación y valor; evite duplicar
+   la coordinación (5 %) y otras cargas (2 %).
+5. **Costeo y precio · USO INTERNO**: cálculo de honorarios, precio base, precio neto, cargas, costo total, resultado,
+   margen sobre venta, mark-up, impuesto, total cliente, anticipo y saldo. El **Control aritmético** indica **OK** o
+   **REVISAR**; si hay observaciones (por ejemplo, falta de líneas HH o falta de justificación al cambiar el precio), no
+   se puede enviar a aprobación.
+6. **Cronograma y condiciones comerciales**: condición de inicio, duración, **Vigencia de la oferta**, modalidad
+   (*Precio fijo* o *Por HH con límite y excedentes*), moneda, plazo de cobro (1 a 60 días), anticipo, impuesto,
+   condiciones de pago, fiscalidad, confidencialidad y hasta **6 hitos**.
+7. **Aprobación interna · OPS-0019**: cinco controles y **Autoridad / delegación**; más abajo se muestra la
+   **Aceptación del cliente · OPS-0020** y el contrato cuando existan.
+
+Pulse **Guardar borrador y recalcular** para guardar y validar los cálculos.
+
+**Paso 3: Enviar, aprobar y emitir**
+
+- **Enviar a revisión** (desde **Borrador**) y **Enviar a aprobación** (desde **Borrador** o **En revisión**): requieren
+  que el control aritmético esté **OK** y que el alcance esté definido. La cotización pasa a **Pendiente de aprobación**.
+- **Aprobación interna** (Dirección / Admin): en la sección **Aprobación interna · OPS-0019** marque los cinco controles
+  (base técnica y alcance; capacidad; parámetros, costos y no duplicidad; fiscalidad, liquidez y margen; condiciones
+  contractuales), indique la **Autoridad / delegación** y pulse **Aprobar internamente**. Si falta información, use
+  **Devolver a borrador** indicando el motivo.
+- **Emisión** (Dirección / OP03 / Admin): una vez **Aprobada internamente**, defina la **Vigencia de la oferta** (no puede
+  ser anterior a hoy) y pulse **Emitir oferta al cliente**. La versión queda congelada y aparece para la empresa en
+  **Cotizaciones**. El botón **Imprimir oferta** genera la propuesta para el cliente sin costos internos, honorarios ni
+  márgenes.
+
+**Paso 4: Atender cambios, rechazos o vencimiento**
+
+Desde una cotización **Aprobada**, **Emitida**, **Rechazada**, con **Cambios solicitados**, **Vencida** o **Cancelada**, el
+personal con permiso puede pulsar **Crear nueva versión**: se copian líneas, costos, entregables e hitos en un nuevo
+**Borrador** (`v2`, `v3`, …), la versión anterior pasa a **Reemplazada por nueva versión** y se requiere nueva aprobación
+interna, nueva emisión y nueva aceptación del cliente. También existe **Cancelar cotización**; si la solicitud estaba
+**En cotización OP03**, vuelve a **Clasificado**.
+
+**Tarifas y parámetros**
+
+En **Tarifas y parámetros** se consultan y administran los valores de referencia F4 Control 045: honorario y tarifa por
+categoría (Junior, Intermedio, Senior, Crítico), **Coordinación OP04/OP05 (5 %)**, **Otras cargas (2 %)** y
+**Anticipo de referencia (50 %)**. Cada valor tiene un estado: **Referencia (no autorizada)**, **Vigente** o
+**No autorizado**:
+
+- Mientras estén en **Referencia** o **No autorizado**, la pantalla muestra una advertencia: Administración/Dirección
+  deben validarlos y pasarlos a **Vigente** antes de emitir ofertas vinculantes (el sistema no bloquea técnicamente la
+  emisión).
+- Solo **Administración** y **Dirección** pueden editar valores y estados (**Guardar parámetros**); OP03 solo los consulta.
+- Los cambios no alteran cotizaciones ya creadas: cada cotización conserva los valores copiados en sus líneas y un
+  registro congelado al aprobar o emitir.
+
+**Estados de una cotización**
+
+**Borrador**, **En revisión**, **Pendiente de aprobación**, **Aprobada internamente**, **Emitida al cliente**,
+**Aceptada por el cliente**, **Rechazada por el cliente**, **Cambios solicitados**, **Vencida**, **Cancelada** y
+**Reemplazada por nueva versión**.
+
+**Relación con el caso operativo**
+
+Mientras exista una cotización OP03 sin aceptación del cliente, **Convertir en caso** está bloqueado en la solicitud. Una
+vez aceptada la oferta, NEP crea el contrato (`CTR-…`) y habilita la conversión; el caso y la solicitud conservan la
+trazabilidad de la cotización y del contrato. Los requerimientos sin cotización mantienen la ruta directa previa de
+conversión manual por OP04.

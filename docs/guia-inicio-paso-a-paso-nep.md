@@ -11,6 +11,7 @@ Está pensada para una persona con conocimientos básicos de computador e intern
 - Registrar usuarios (empresa, freelancer o administrador).
 - Verificar accesos y la empresa activa.
 - Empezar el seguimiento de una empresa según los módulos del catálogo (01-01 al 01-04).
+- Gestionar la cotización OP03 y la aceptación de la oferta antes de iniciar el caso.
 
 > **Nota:** La configuración inicial (empresas, usuarios y permisos) normalmente la realiza un usuario con rol **Administrador**.
 
@@ -45,11 +46,15 @@ En la pantalla de inicio o de inicio de sesión también puede haber enlaces par
 - **Registrarme como freelancer**: crea una cuenta de freelancer. Un administrador deberá asignarle empresa y rol después.
 - **Registrar mi empresa**: crea la empresa y su usuario principal (rol de empresa) en un solo paso.
 
+En ambos casos, al registrarse se envía un correo de confirmación: **debe abrir el enlace de verificación antes de poder entrar a la plataforma**. Si el correo no llega, revise la carpeta de correo no deseado o solicite al administrador que revise la configuración de correo del sistema. Por seguridad, los registros públicos tienen un límite de intentos por dirección de internet (máximo 3 por hora) y controles automáticos contra registros falsos.
+
 > Estas opciones son útiles para altas rápidas, pero la guía siguiente se enfoca en el alta controlada por administración.
 
 ## 4. Paso 2: Registrar una empresa
 
 Este paso crea la empresa dentro del sistema. Al crearla, la plataforma prepara automáticamente los roles internos de esa empresa: **empresa**, **freelancer** y **freelancer-senior**.
+
+Además, a nivel global de NEP existen roles internos para el equipo comercial: **admin**, **op03** (prepara y emite cotizaciones) y **dirección** (aprueba y administra tarifas). Estos roles no se asignan por empresa: se configuran para el personal interno de NEP.
 
 1. En el menú superior, haga clic en **Empresas** (sección de administración).
 2. Haga clic en el botón **Nueva empresa**.
@@ -133,8 +138,9 @@ Antes de empezar a cargar solicitudes, revise lo siguiente.
 ### Como administrador
 
 - La empresa existe y está **Activa**.
-- El usuario de la empresa tiene el rol **empresa** en la empresa correcta.
+- El usuario de la empresa tiene el rol **empresa** en la empresa correcta (ese rol incluye ver y aceptar cotizaciones en el menú **Cotizaciones**).
 - El freelancer tiene el rol **freelancer** (o **freelancer-senior**) en la empresa correcta.
+- El personal interno que gestiona ofertas cuenta con el rol global **op03**, **dirección** o **admin** según sus funciones.
 - Si un usuario no debe acceder temporalmente, se puede deshabilitar (un usuario deshabilitado no podrá mantener la sesión).
 
 ### Como usuario de empresa (cliente)
@@ -154,7 +160,9 @@ El seguimiento normalmente se inicia desde el **Catálogo**. Actualmente los mó
 - **01-03 Seguridad y Salud en el Trabajo** (ISO 45001 / SST).
 - **01-04 Sistemas Integrados de Gestión** (SIG).
 
-El flujo recomendado es: **solicitud (cliente) -> revisión (administración/operación) -> caso (seguimiento) -> asignación a freelancer -> cierre**.
+El flujo recomendado es: **solicitud (cliente) -> revisión (administración/operación) -> cotización OP03 y aceptación de la oferta (cuando corresponda) -> caso (seguimiento) -> asignación a freelancer -> cierre**.
+
+> Algunos requerimientos se atienden sin cotización y siguen la ruta directa de conversión en caso. Cuando NEP prepara una oferta OP03, la solicitud pasa por **En cotización OP03** y la conversión en caso queda bloqueada hasta que el cliente acepte la oferta y NEP formalice el contrato.
 
 ### 8.1. Crear la primera solicitud desde el módulo (usuario de empresa)
 
@@ -180,23 +188,53 @@ Resultado: la solicitud queda registrada con estado **Recibido** y una referenci
 3. Revisa el detalle y define la acción según corresponda:
    - **Poner en revisión**: cuando se empieza a analizar.
    - **Clasificar**: cuando ya se entendió y organizó la necesidad.
-   - **Convertir en caso**: cuando la solicitud pasa a ejecución/seguimiento operativo.
+   - **Iniciar cotización OP03**: cuando hay que aclarar el alcance comercial, costear y emitir una oferta para que la empresa la acepte.
+   - **Convertir en caso**: cuando la solicitud pasa a ejecución/seguimiento operativo (solo disponible si no hay una cotización OP03 pendiente de aceptación).
    - **Descartar**: cuando no se va a atender (se debe indicar motivo).
 
-Estas acciones dejan registro en el historial de la solicitud.
+Estas acciones dejan registro en el historial de la solicitud. Los estados de la solicitud incluyen **Recibido**, **En revisión**, **Clasificado**, **En cotización OP03**, **Cotización aceptada**, **Cotización rechazada**, **Convertido en caso** y **Descartado**.
 
-### 8.3. Convertir la solicitud en caso (inicio del seguimiento operativo)
+### 8.3. Gestionar la cotización OP03 (de la oferta al contrato)
 
-Cuando la solicitud debe atenderse, se convierte en caso:
+Cuando la solicitud requiere oferta comercial, el equipo NEP y la empresa siguen estos pasos:
+
+**1. Preparar la cotización (personal OP03 / administración)**
+
+1. Desde el detalle de la solicitud, haga clic en **Iniciar cotización OP03** (también puede entrar a **Cotizaciones OP03** y usar **Iniciar expediente de cotización**).
+2. El sistema precarga la empresa, el título, el alcance preliminar y los servicios seleccionados; la solicitud pasa a **En cotización OP03**.
+3. Complete el expediente: **ruta comercial** (Oferta directa, Diagnóstico inicial contratado, Continuidad o Cambio de alcance), alcance y entregables, líneas de recursos y HH, costos directos e indirectos, cronograma y condiciones comerciales.
+4. Haga clic en **Guardar borrador y recalcular**. Si el control aritmético indica **REVISAR**, corrija las observaciones antes de continuar.
+5. Pulse **Enviar a revisión** (si aplica) y luego **Enviar a aprobación**.
+
+**2. Aprobar y emitir la oferta (Dirección / administración)**
+
+1. En la sección **Aprobación interna · OPS-0019**, marque los cinco controles requeridos e indique la **Autoridad / delegación**.
+2. Haga clic en **Aprobar internamente** (o **Devolver a borrador** si falta información).
+3. Defina la **Vigencia de la oferta** y haga clic en **Emitir oferta al cliente**. La versión queda congelada y la empresa ya puede verla en **Cotizaciones**.
+
+**3. Revisar y decidir (empresa cliente)**
+
+1. Entre a **Cotizaciones**, abra la oferta y, si lo desea, pulse **Ver / imprimir oferta** para revisar o guardar la propuesta en PDF.
+2. En **Decisión de la empresa sobre la oferta** elija una opción:
+   - **Aceptar oferta**: indique nombre y cargo del representante, marque la confirmación de facultades y, si quiere, adjunte la oferta firmada y la fecha estimada de inicio.
+   - **Solicitar cambios**: escriba los cambios requeridos; OP03 preparará una nueva versión (**Crear nueva versión**).
+   - **Rechazar oferta**: indique el motivo.
+3. Si la oferta está vencida, no puede aceptarse: pida a NEP una nueva versión.
+
+La aceptación del cliente queda registrada sobre una versión específica y NEP formaliza el **contrato** (`CTR-…`). Solo con esa aceptación y contrato se habilita la conversión en caso. La oferta que recibe el cliente no incluye costos internos, honorarios de especialistas ni márgenes de NEP.
+
+### 8.4. Convertir la solicitud en caso (inicio del seguimiento operativo)
+
+Cuando la solicitud debe atenderse y no tiene una cotización OP03 pendiente de aceptación, se convierte en caso:
 
 1. Dentro de la solicitud (vista administrativa), ubique la sección **Convertir en Caso Operacional**.
 2. Revise o ajuste el **Título del caso**.
 3. Revise o ajuste la **Descripción / alcance para el caso**.
 4. Haga clic en **Convertir en caso**.
 
-Resultado: se crea un caso operativo vinculado a la solicitud y la solicitud queda como **Convertido en caso**.
+Resultado: se crea un caso operativo vinculado a la solicitud y la solicitud queda como **Convertido en caso**. Si existe una cotización OP03 sin aceptación del cliente, el sistema muestra un aviso y bloquea este botón.
 
-### 8.4. Asignar el caso a un freelancer
+### 8.5. Asignar el caso a un freelancer
 
 1. Vaya a **Casos**.
 2. Abra el caso o ubíquelo en la lista.
@@ -205,7 +243,7 @@ Resultado: se crea un caso operativo vinculado a la solicitud y la solicitud que
 
 El freelancer podrá ver el caso asignado cuando inicie sesión.
 
-### 8.5. Dar seguimiento al caso
+### 8.6. Dar seguimiento al caso
 
 Use la pantalla de **Casos** y el **Dashboard** para el seguimiento.
 
@@ -225,7 +263,7 @@ Acciones recomendadas:
 
 > También es posible crear un caso manualmente desde **Casos** (si el usuario tiene permiso), pero para solicitudes del catálogo se recomienda el flujo solicitud -> caso.
 
-### 8.6. Seguimiento según el módulo
+### 8.7. Seguimiento según el módulo
 
 Para llevar un seguimiento ordenado por tipo de servicio, use el módulo como referencia:
 
@@ -251,7 +289,9 @@ Buenas prácticas:
 - [ ] El usuario de empresa inició sesión y confirmó la empresa activa.
 - [ ] Se creó una solicitud desde el módulo 01-01, 01-02, 01-03 o 01-04.
 - [ ] El administrador revisó la solicitud.
-- [ ] La solicitud se convirtió en caso.
+- [ ] Si corresponde, se inició la cotización OP03, se aprobó y se emitió la oferta.
+- [ ] La empresa revisó la oferta en **Cotizaciones** y registró su aceptación (o solicitud de cambios / rechazo).
+- [ ] La solicitud se convirtió en caso (con oferta aceptada y contrato formalizado si hubo cotización OP03).
 - [ ] El caso se asignó a un freelancer.
 - [ ] El equipo da seguimiento en Casos y Dashboard.
 
@@ -286,6 +326,26 @@ Buenas prácticas:
 ### Creé la solicitud en la empresa equivocada
 
 - Revise siempre la **empresa activa** antes de enviar. Si ya se envió, contacte al administrador para revisar la solicitud.
+
+### No recibí el correo para verificar mi cuenta
+
+- Revise la carpeta de correo no deseado (spam) y que el correo esté bien escrito.
+- Si sigue sin llegar, pida al administrador que revise la configuración de correo del sistema.
+- Si superó 3 intentos de registro desde la misma conexión, espere aproximadamente una hora antes de intentar de nuevo.
+
+### No puedo convertir una solicitud en caso
+
+- Si la solicitud tiene una cotización OP03, primero la empresa debe **aceptar la oferta** en **Cotizaciones** y NEP debe formalizar el contrato.
+- Si la oferta fue rechazada o requiere cambios, OP03 debe crear una **nueva versión** y obtener una nueva aceptación.
+
+### La oferta aparece como vencida
+
+- Una oferta vencida no puede aceptarse. Solicite a OP03 que cree una **nueva versión** con una vigencia actualizada.
+
+### No veo el menú Cotizaciones o Cotizaciones OP03
+
+- El menú **Cotizaciones** aparece para usuarios con permiso (rol **empresa** y personal interno NEP).
+- **Cotizaciones OP03** y **Tarifas y parámetros** son opciones internas de NEP; consulte al administrador si no las ve.
 
 ### Mi cuenta fue deshabilitada
 
