@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\ServiceQuotation;
 use App\Models\ServiceRequest;
 use App\Models\User;
+use App\Policies\ServiceQuotationPolicy;
 use App\Policies\ServiceRequestPolicy;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -25,6 +27,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Gate::policy(ServiceRequest::class, ServiceRequestPolicy::class);
+        Gate::policy(ServiceQuotation::class, ServiceQuotationPolicy::class);
 
         Gate::before(function ($user, $ability) {
             return $user instanceof User && $user->isAdmin() ? true : null;

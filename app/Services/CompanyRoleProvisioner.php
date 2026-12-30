@@ -23,6 +23,14 @@ class CompanyRoleProvisioner
         'solicitudes.crear',
         'solicitudes.ver',
         'solicitudes.gestionar',
+        'cotizaciones.ver',
+        'cotizaciones.crear',
+        'cotizaciones.gestionar',
+        'cotizaciones.aprobar',
+        'cotizaciones.emitir',
+        'cotizaciones.aceptar',
+        'tarifas.ver',
+        'tarifas.gestionar',
     ];
 
     public const ROLES = [
@@ -30,6 +38,7 @@ class CompanyRoleProvisioner
             'dashboard.ver', 'casos.ver', 'casos.crear', 'casos.gestionar',
             'empresas.ver', 'especialistas.ver',
             'catalogo.ver', 'solicitudes.crear', 'solicitudes.ver',
+            'cotizaciones.ver', 'cotizaciones.aceptar',
         ],
         'freelancer' => [
             'dashboard.ver', 'casos.ver', 'casos.gestionar', 'empresas.ver', 'catalogo.ver',

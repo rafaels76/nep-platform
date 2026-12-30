@@ -23,6 +23,14 @@ class ResolveCompanyContext
         }
 
         if ($user) {
+            // El personal interno con rol global (OP03, Dirección) mantiene el
+            // equipo 0 para conservar sus permisos comerciales transversales.
+            if (! $user->isAdmin() && $user->hasGlobalRole('op03', 'direccion')) {
+                app(PermissionRegistrar::class)->setPermissionsTeamId(0);
+
+                return $next($request);
+            }
+
             $company = $user->activeCompany();
 
             if (! $company) {

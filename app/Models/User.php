@@ -75,17 +75,33 @@ class User extends Authenticatable implements MustVerifyEmail
     }
     public function isAdmin(): bool
     {
+        return $this->hasGlobalRole('admin');
+    }
+
+    /**
+     * Comprueba un rol global (team_id = 0) sin alterar el equipo activo.
+     */
+    public function hasGlobalRole(string ...$roles): bool
+    {
         $registrar = app(\Spatie\Permission\PermissionRegistrar::class);
         $originalTeamId = $registrar->getPermissionsTeamId();
 
         $registrar->setPermissionsTeamId(0);
         $this->unsetRelation('roles')->unsetRelation('permissions');
-        $result = $this->hasRole('admin');
+        $result = $this->hasAnyRole($roles);
 
         $registrar->setPermissionsTeamId($originalTeamId);
         $this->unsetRelation('roles')->unsetRelation('permissions');
 
         return $result;
+    }
+
+    /**
+     * Personal interno NEP con funciones comerciales transversales.
+     */
+    public function isInternalStaff(): bool
+    {
+        return $this->isAdmin() || $this->hasGlobalRole('op03', 'direccion');
     }
     public function getActivitylogOptions(): LogOptions
     {

@@ -20,10 +20,33 @@ class RolePermissionSeeder extends Seeder
             Permission::firstOrCreate(['name' => $permission]);
         }
 
-        // Administrador: único rol global (team_id = 0)
+        // Roles globales internos (team_id = 0)
         $registrar->setPermissionsTeamId(0);
+
         $admin = Role::firstOrCreate(['name' => 'admin', 'team_id' => 0]);
         $admin->syncPermissions(CompanyRoleProvisioner::PERMISSIONS);
+
+        $op03 = Role::firstOrCreate(['name' => 'op03', 'team_id' => 0]);
+        $op03->syncPermissions([
+            'dashboard.ver',
+            'cotizaciones.ver',
+            'cotizaciones.crear',
+            'cotizaciones.gestionar',
+            'cotizaciones.emitir',
+            'tarifas.ver',
+            'solicitudes.ver',
+            'solicitudes.gestionar',
+        ]);
+
+        $direccion = Role::firstOrCreate(['name' => 'direccion', 'team_id' => 0]);
+        $direccion->syncPermissions([
+            'dashboard.ver',
+            'cotizaciones.ver',
+            'cotizaciones.aprobar',
+            'cotizaciones.emitir',
+            'tarifas.ver',
+            'tarifas.gestionar',
+        ]);
 
         // Roles por empresa, resincronizando permisos con la definición actual
         Company::all()->each(
